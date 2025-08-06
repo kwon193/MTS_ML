@@ -1,0 +1,1 @@
+function [wn2,V] = mkevp(M,K)% Given M,K matrix, % find square of natural frequecny (rad/sec)^2% and Mass normalized eigenvector% eigen values are sorted% Eigenvalue Problem solving[V,wn2] = eig(K,M);wn2 = real(diag(wn2));V=real(V);V = V*diag(1./sqrt(diag(V'*M*V)));% Sort by acending order[wn2,I]=sort(wn2);V=real(V(:,I));

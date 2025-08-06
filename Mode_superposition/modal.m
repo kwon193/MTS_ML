@@ -1,0 +1,1 @@
+function [nfreq,zeta,shape]=modal(M,C,K)[wn2,shape] = mkevp(M,K);wn=sqrt(wn2);nfreq=1/(2*pi)*wn;modal_damp=diag(shape'*C*shape);zeta=modal_damp./(2*wn);
