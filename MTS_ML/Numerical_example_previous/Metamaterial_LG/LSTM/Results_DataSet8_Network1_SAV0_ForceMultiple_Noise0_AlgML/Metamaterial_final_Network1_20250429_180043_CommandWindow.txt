@@ -1,0 +1,32 @@
+Layers:
+
+layers = 
+
+  3×1 <a href="matlab:helpPopup('nnet.cnn.layer.Layer')" style="font-weight:bold">Layer</a> array with layers:
+
+     1   ''   Sequence Input    Sequence input with 1 dimensions
+     2   ''   LSTM              LSTM with 2 hidden units
+     3   ''   Fully Connected   11 fully connected layer
+Elapsed time:
+Elapsed time is 269.693180 seconds.
+{Unrecognized function or variable 'SingleNN'.
+
+Error in <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('Select_DataSet_final_2', '/home/iisl/Documents/kwon193/MTS_ML/Numerical_example/etc/Select_DataSet_final_2.m', 17)" style="font-weight:bold">Select_DataSet_final_2</a> (<a href="matlab: opentoline('/home/iisl/Documents/kwon193/MTS_ML/Numerical_example/etc/Select_DataSet_final_2.m',17,0)">line 17</a>)
+        [rms,maxErr] = errorplot(cell2mat(L_Train),cell2mat(L_Test),Save_folder_name,Save_NNoutput_opt,SingleNN);
+                                                                                                       ^^^^^^^^
+Error in <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('main_Solver_final', '/home/iisl/Documents/kwon193/MTS_ML/Numerical_example/main_Solver_final.m', 170)" style="font-weight:bold">main_Solver_final</a> (<a href="matlab: opentoline('/home/iisl/Documents/kwon193/MTS_ML/Numerical_example/main_Solver_final.m',170,0)">line 170</a>)
+Select_DataSet_final_2
+^^^^^^^^^^^^^^^^^^^^^^
+} 
+SingleNN=1;
+opentoline('/home/iisl/Documents/kwon193/MTS_ML/Numerical_example/etc/Select_DataSet_final_2.m',17,0)
+**
+
+main_Solver_final
+[Warning: Name is nonexistent or not a directory: /home/iisl/Documents/kwon193/MTS_ML/Numerical_example/etc/../../../Mode_superposition] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('path', '/home/iisl/Documents/MATLAB/R2024b/toolbox/matlab/general/path.m', 109)" style="font-weight:bold">path</a> (<a href="matlab: opentoline('/home/iisl/Documents/MATLAB/R2024b/toolbox/matlab/general/path.m',109,0)">line 109</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('addpath>doPathAddition', '/home/iisl/Documents/MATLAB/R2024b/toolbox/matlab/general/addpath.m', 126)" style="font-weight:bold">addpath>doPathAddition</a> (<a href="matlab: opentoline('/home/iisl/Documents/MATLAB/R2024b/toolbox/matlab/general/addpath.m',126,0)">line 126</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('addpath', '/home/iisl/Documents/MATLAB/R2024b/toolbox/matlab/general/addpath.m', 90)" style="font-weight:bold">addpath</a> (<a href="matlab: opentoline('/home/iisl/Documents/MATLAB/R2024b/toolbox/matlab/general/addpath.m',90,0)">line 90</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('addingpath', '/home/iisl/Documents/kwon193/MTS_ML/Numerical_example/etc/addingpath.m', 4)" style="font-weight:bold">addingpath</a> (<a href="matlab: opentoline('/home/iisl/Documents/kwon193/MTS_ML/Numerical_example/etc/addingpath.m',4,0)">line 4</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('run', '/home/iisl/Documents/MATLAB/R2024b/toolbox/matlab/lang/run.m', 112)" style="font-weight:bold">run</a> (<a href="matlab: opentoline('/home/iisl/Documents/MATLAB/R2024b/toolbox/matlab/lang/run.m',112,0)">line 112</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('main_Solver_final', '/home/iisl/Documents/kwon193/MTS_ML/Numerical_example/main_Solver_final.m', 113)" style="font-weight:bold">main_Solver_final</a> (<a href="matlab: opentoline('/home/iisl/Documents/kwon193/MTS_ML/Numerical_example/main_Solver_final.m',113,0)">line 113</a>)] 

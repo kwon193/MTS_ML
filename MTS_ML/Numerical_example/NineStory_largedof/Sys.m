@@ -1,5 +1,6 @@
 %% Split SDOF
 % Properties
+load("Make_MK/FE2dB3-NineStory-MCK.mat");
 load("Make_MK/FE2dB3-Beam-INP.mat");
 
     [MnIA, DnIA, KnIA, doffreenIA, dofspecnIA, dofInIA, nIdoffreeA] = interfaceKDdof(NelA, elemsA, nodesA, Inodes, Ma, Da, Ka, doffreeA, dofspecA);
@@ -11,7 +12,9 @@ load("Make_MK/FE2dB3-Beam-INP.mat");
 
     GammaA = zeros(size(Ma,1),1); GammaA(1:3:end,1) = 1;
     GammaB = zeros(size(Mb,1),1); GammaB(1:3:end,1) = 1;
+    Gamma = zeros(size(M,1),1); Gamma(1:3:end,1) = 1;
     MGammaA = Ma(doffreeA,:)*GammaA; MGammaB = Mb(doffreeB,:)*GammaB;
+    MGamma = M(doffree,:)*Gamma;
 
 
     Ma = Ma(doffreeA,doffreeA); Da = Da(doffreeA,doffreeA); Ka = Ka(doffreeA,doffreeA); ca = ca(Idoffree,doffreeA); fa = fa(doffreeA);
@@ -50,7 +53,7 @@ load("Make_MK/FE2dB3-Beam-INP.mat");
     end
     ParaB.isposdef = 1;
 % external force
-force_type = 'Elcentro';
+force_type = 'Kobe';
 switch force_type
     case 'sine'
         wf = 2*pi; p0 = 1;
@@ -93,12 +96,16 @@ switch force_type
         fext = @(t) gain*Earthquake(t,data_history);
 end
     Set_load_A = (1:na)'; Set_load_B = (1:nb)';
+    Set_load = (1:na+nb-nI)';
     Load_A = @(t) -MGammaA*fext(t); Load_B = @(t) -MGammaB*fext(t);
+    Load = @(t) -MGamma*fext(t);
     ParaA.Set_load_AA = (1:na-nI)'; ParaB.Set_load_BB = (1:nb-nI)';
     ParaA.Load_AA = @(t) -MGammaAA*fext(t);
     ParaB.Load_BB = @(t) -MGammaBB*fext(t);
     fa0 = fa; fa0(Set_load_A) = Load_A(0);
-    fb0 = fb; fb0(Set_load_B) = Load_B(0);
+    fb0 = fb; fb0(Set_load_B) = Load_B(0);    
+    f0 = sparse(na+nb-nI,1); f0(Set_load) = Load(0);
+    
 % Initial conditions
 d = 0*ones(na+nb-nI,1); v = zeros(na+nb-nI,1);
 % d(S2WAdof) = da_history(end,:); d(S2WBdof) = db_history(end,:); 
@@ -113,3 +120,6 @@ Nset_Save_db = 1:nb; Nset_Save_vb = 1:nb; Nset_Save_ab = 1:nb;
 Nset_Save_lambda = 1:nI;
 
 Nset_Save_d = 1:n; Nset_Save_v = 1:n; Nset_Save_a = 1:n;
+
+d0 = d; v0 = v;
+a0=Mfree\(f0 - Cfree*v0 - Kfree*d0);

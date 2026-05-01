@@ -1,0 +1,1008 @@
+**Elapsed Time for training NN:
+Layers:
+
+ans = 
+
+  6×1 <a href="matlab:helpPopup('nnet.cnn.layer.Layer')" style="font-weight:bold">Layer</a> array with layers:
+
+     1   'sequenceinput'   Sequence Input    Sequence input with 1 dimensions
+     2   'lstm_1'          LSTM              LSTM with 128 hidden units
+     3   'lstm_2'          LSTM              LSTM with 128 hidden units
+     4   'fc_1'            Fully Connected   128 fully connected layer
+     5   'layer'           Tanh              Hyperbolic tangent
+     6   'fc_2'            Fully Connected   22 fully connected layer
+Elapsed time:
+Elapsed time is 20699.107751 seconds.
+**
+
+
+ans = 
+
+  <a href="matlab:helpPopup('struct')" style="font-weight:bold">struct</a> with fields:
+
+        Time_ini_A: 0.0034
+        Time_ini_B: 6.1720e-04
+          kron_ini: 2.9230e-04
+           SAV_ini: 0
+       MTS_2step_A: 0.0065
+       MTS_2step_B: 0.0012
+    MTS_2step_Hmat: 0.0017
+       MTS_1step_A: 0.8766
+       MTS_1step_B: 1.0394
+         MTS_3step: 0.0328
+       MTS_4step_A: 0.8714
+       MTS_4step_B: 1.0296
+               SAV: 0
+           MTS_ini: 0.0043
+         MTS_1step: 1.9161
+         MTS_2step: 0.0094
+         MTS_4step: 1.9010
+             Total: 3.8636
+
+
+ans = 
+
+  <a href="matlab:helpPopup('struct')" style="font-weight:bold">struct</a> with fields:
+
+        MTS_NN: 0.1222
+    Time_ini_A: 0.0031
+    Time_ini_B: 5.6910e-04
+       SAV_ini: 0
+             A: 0.8901
+             B: 1.0803
+          A_NN: 0
+          B_NN: 0.0165
+           SAV: 0
+       MTS_ini: 0.0036
+           MTS: 1.9704
+         Total: 2.0963
+
+**Elapsed Time for solving problems:
+Conventional MTS - 4.028142 sec 
+ML-MTS - 2.523905 sec 
+
+ElapsedTime = 
+
+  <a href="matlab:helpPopup('struct')" style="font-weight:bold">struct</a> with fields:
+
+        Time_ini_A: 0.0039
+        Time_ini_B: 6.7960e-04
+          kron_ini: 1.2610e-04
+           SAV_ini: 0
+       MTS_2step_A: 0.0072
+       MTS_2step_B: 0.0016
+    MTS_2step_Hmat: 0.0013
+       MTS_1step_A: 0.9072
+       MTS_1step_B: 1.0857
+         MTS_3step: 0.0346
+       MTS_4step_A: 0.8957
+       MTS_4step_B: 1.0901
+               SAV: 0
+           MTS_ini: 0.0047
+         MTS_1step: 1.9930
+         MTS_2step: 0.0100
+         MTS_4step: 1.9858
+             Total: 4.0281
+
+
+ElapsedTime_NN = 
+
+  <a href="matlab:helpPopup('struct')" style="font-weight:bold">struct</a> with fields:
+
+        MTS_NN: 0.5965
+    Time_ini_A: 0.0037
+    Time_ini_B: 5.9110e-04
+       SAV_ini: 0
+             A: 0.8760
+             B: 1.0472
+          A_NN: 0
+          B_NN: 0.0165
+           SAV: 0
+       MTS_ini: 0.0043
+           MTS: 1.9232
+         Total: 2.5239
+
+**<a href="matlab: opentoline('D:\sbkwon\Purdue_CE\Research\PhD_Objectives\MTS_ML_CSD\MTS_ML\MTS_ML\Numerical_example\main_Solver_Seq2Seq_v2.m',195,1)">195 </a>Plotting_MTS_MLMTS_w_ref
+clear all
+clc
+close all
+M = diag([101,101,73.5]*1e3)
+
+M =
+
+      101000           0           0
+           0      101000           0
+           0           0       73500
+
+M = sparse(diag([101,101,73.5]*1e3))
+
+M =
+
+  3×3 <a href="matlab:helpPopup sparse" style="font-weight:bold">sparse</a> <a href="matlab:helpPopup('double')" style="font-weight:bold">double</a> matrix (3 nonzeros)
+
+   (1,1)         101000
+   (2,2)         101000
+   (3,3)          73500
+
+doffree = [1;2;3]; dofspec = [];
+M = diag([101,101,73.5]*1e3);
+K = [1.577 -0.933 0.183; -0.933 1.139 -0.430; 0.183 -0.430 0.267]*1e3;
+
+Ndoffree = length(doffree);
+Mfree = M(doffree,doffree);
+Kfree = K(doffree,doffree);
+zeta1 = 0.03;    nCutOff = 2;
+[V,D] = eig(full(Kfree),full(Mfree)); % K*V = M*V*D // V'*K*V = D // V'*M*V = I
+[omega,w_order] = sort(sqrt(diag(D))); mode_V = V(:,w_order);
+omega
+
+omega =
+
+    0.0247
+    0.0765
+    0.1551
+
+fprintf('Natural frequencies are %4.3f, %3.2f, %3.2f Hz \n',omega(1:3)/2/pi)
+Natural frequencies are 0.004, 0.01, 0.02 Hz 
+M
+
+M =
+
+      101000           0           0
+           0      101000           0
+           0           0       73500
+
+K = [1.577 -0.933 0.183; -0.933 1.139 -0.430; 0.183 -0.430 0.267]*1e5*1e3;
+
+Ndoffree = length(doffree);
+Mfree = M(doffree,doffree);
+Kfree = K(doffree,doffree);
+
+% Damping
+zeta1 = 0.03;    nCutOff = 2;
+[V,D] = eig(full(Kfree),full(Mfree)); % K*V = M*V*D // V'*K*V = D // V'*M*V = I
+[omega,w_order] = sort(sqrt(diag(D))); mode_V = V(:,w_order);
+fprintf('Natural frequencies are %4.3f, %3.2f, %3.2f Hz \n',omega(1:3)/2/pi)
+Natural frequencies are 1.242, 3.85, 7.81 Hz 
+RayDamp = [1, omega(1)^2; 1, omega(nCutOff)^2]\[2*zeta1*omega(1); 2*zeta1*omega(nCutOff)];
+Cfree = Mfree*RayDamp(1) + Kfree*RayDamp(2);
+Cfree
+
+Cfree =
+
+   1.0e+05 *
+
+    3.3151   -1.7498    0.3432
+   -1.7498    2.4937   -0.8065
+    0.3432   -0.8065    0.7609
+
+nodes = [0,0; 1,0; 2,0];
+mode_V
+
+mode_V =
+
+    0.0008    0.0020   -0.0023
+    0.0018    0.0016    0.0020
+    0.0029   -0.0021   -0.0009
+
+{Error using <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('plot')" style="font-weight:bold">plot</a>
+Data must be a single input of y-values or one or more pairs of x- and y-values.
+
+Error in <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('MakeMCK_NineStory', 'D:\sbkwon\Purdue_CE\Research\PhD_Objectives\MTS_ML_CSD\MTS_ML\MTS_ML\Numerical_example\ThreeStory_3dof_LG\Make_MK\MakeMCK_NineStory.m', 38)" style="font-weight:bold">MakeMCK_NineStory</a> (<a href="matlab: opentoline('D:\sbkwon\Purdue_CE\Research\PhD_Objectives\MTS_ML_CSD\MTS_ML\MTS_ML\Numerical_example\ThreeStory_3dof_LG\Make_MK\MakeMCK_NineStory.m',38,0)">line 38</a>)
+    plot(nodes,'r',nodes_new,'r');
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+}
+nodes
+
+nodes =
+
+     0     0
+     1     0
+     2     0
+
+plot(nodes(:,1),nodes(:,2),'r',nodes_new(:,1),nodes_new(:,2),'r');
+doffree = [2;3;4]; dofspec = [1];
+M = diag([0,101,101,73.5]*1e3);
+K = diag(0,[1.577 -0.933 0.183; -0.933 1.139 -0.430; 0.183 -0.430 0.267])*1e5*1e3;
+{Error using <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('diag')" style="font-weight:bold">diag</a>
+Kth diagonal input must be an integer scalar.
+} 
+K = blkdiag(0,[1.577 -0.933 0.183; -0.933 1.139 -0.430; 0.183 -0.430 0.267])*1e5*1e3;
+K = blkdiag(0,[1.577 -0.933 0.183; -0.933 1.139 -0.430; 0.183 -0.430 0.267])*1e5*1e3;
+K
+
+K =
+
+           0           0           0           0
+           0   157700000   -93300000    18300000
+           0   -93300000   113900000   -43000000
+           0    18300000   -43000000    26700000
+
+doffree = [2;3;4]; dofspec = 1;
+M = diag([0,101,101,73.5]*1e3);
+K = blkdiag(0,[1.577 -0.933 0.183; -0.933 1.139 -0.430; 0.183 -0.430 0.267])*1e5*1e3;
+
+Ndoffree = length(doffree);
+Mfree = M(doffree,doffree);
+Kfree = K(doffree,doffree);
+Natural frequencies are 1.242, 3.85, 7.81 Hz 
+{Index in position 1 exceeds array bounds. Index must not exceed 3.
+
+Error in <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('MakeMCK_NineStory', 'D:\sbkwon\Purdue_CE\Research\PhD_Objectives\MTS_ML_CSD\MTS_ML\MTS_ML\Numerical_example\ThreeStory_3dof_LG\Make_MK\MakeMCK_NineStory.m', 35)" style="font-weight:bold">MakeMCK_NineStory</a> (<a href="matlab: opentoline('D:\sbkwon\Purdue_CE\Research\PhD_Objectives\MTS_ML_CSD\MTS_ML\MTS_ML\Numerical_example\ThreeStory_3dof_LG\Make_MK\MakeMCK_NineStory.m',35,0)">line 35</a>)
+    nodes_x(doffree) = nodes_x(doffree) + magamp*mode_V(doffree,modeind);
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+}
+nodes_x
+
+nodes_x =
+
+     0
+     0
+     0
+     0
+
+{Error using <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('plus')" style="font-weight:bold"> + </a>
+Arrays have incompatible sizes for this operation.
+
+Error in <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('MakeMCK_NineStory', 'D:\sbkwon\Purdue_CE\Research\PhD_Objectives\MTS_ML_CSD\MTS_ML\MTS_ML\Numerical_example\ThreeStory_3dof_LG\Make_MK\MakeMCK_NineStory.m', 36)" style="font-weight:bold">MakeMCK_NineStory</a> (<a href="matlab: opentoline('D:\sbkwon\Purdue_CE\Research\PhD_Objectives\MTS_ML_CSD\MTS_ML\MTS_ML\Numerical_example\ThreeStory_3dof_LG\Make_MK\MakeMCK_NineStory.m',36,0)">line 36</a>)
+    nodes_x(doffree) = nodes_x(doffree) + magamp*mode_V(x_order,modeind);
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<a href="matlab:helpview('matlab','error_sizeDimensionsMustMatch')" style="font-weight:bold">Related documentation</a>
+}
+x_order
+
+x_order =
+
+  0×1 empty <a href="matlab:helpPopup('double')" style="font-weight:bold">double</a> column vector
+
+find(mod(doffree,1)==1)
+
+ans =
+
+  0×1 empty <a href="matlab:helpPopup('double')" style="font-weight:bold">double</a> column vector
+
+doffree
+
+doffree =
+
+     2
+     3
+     4
+
+Ka = blkdiag(0,[4.510 -2.533 0.432; -2.533 3.292 -1.395; 0.432 -1.395 0.960])*1e4*1e3;
+K
+
+K =
+
+           0           0           0           0
+           0   157700000   -93300000    18300000
+           0   -93300000   113900000   -43000000
+           0    18300000   -43000000    26700000
+
+K-Ka
+
+ans =
+
+           0           0           0           0
+           0   112600000   -67970000    13980000
+           0   -67970000    80980000   -29050000
+           0    13980000   -29050000    17100000
+
+lose
+{Unrecognized function or variable 'lose'.
+} 
+close
+close
+close all
+K./Ka
+
+ans =
+
+       NaN       NaN       NaN       NaN
+       NaN    3.4967    3.6834    4.2361
+       NaN    3.6834    3.4599    3.0824
+       NaN    4.2361    3.0824    2.7812
+
+C./Ca
+{Unrecognized function or variable 'C'.
+} 
+Ka = [4.510 -2.533 0.432; -2.533 3.292 -1.395; 0.432 -1.395 0.960]*1e4*1e3; % experimental
+Ca = [676.5 -380 64.5; -380 493.8 -209.3; 64.5 -209.3 144]*1e4*1e3; % experimental
+Ka = [4.510 -2.533 0.432; -2.533 3.292 -1.395; 0.432 -1.395 0.960]*1e4*1e3; % experimental
+Ca = [676.5 -380 64.5; -380 493.8 -209.3; 64.5 -209.3 144]*1e4*1e3; % experimental
+Kfree./Ka
+
+ans =
+
+    3.4967    3.6834    4.2361
+    3.6834    3.4599    3.0824
+    4.2361    3.0824    2.7812
+
+Cfree./Ca
+
+ans =
+
+   1.0e-04 *
+
+    0.4900    0.4605    0.5321
+    0.4605    0.5050    0.3853
+    0.5321    0.3853    0.5284
+
+D = RayDamp(1)*M + RayDamp(2)*K;
+D
+
+D =
+
+   1.0e+05 *
+
+         0         0         0         0
+         0    3.3151   -1.7498    0.3432
+         0   -1.7498    2.4937   -0.8065
+         0    0.3432   -0.8065    0.7609
+
+D = RayDamp(1)*M + RayDamp(2)*K;
+
+Ka = blkdiag(0,[4.510 -2.533 0.432; -2.533 3.292 -1.395; 0.432 -1.395 0.960])*1e4*1e3; % experimental
+Da = blkdiag(0,[676.5 -380 64.5; -380 493.8 -209.3; 64.5 -209.3 144])*1e4*1e3; % experimental
+Ma = (Da - RayDamp(2)*Ka) / RayDamp(1);
+Ma
+
+Ma =
+
+   1.0e+10 *
+
+         0         0         0         0
+         0    1.9111   -1.0735    0.1822
+         0   -1.0735    1.3950   -0.5913
+         0    0.1822   -0.5913    0.4068
+
+Ma = M - Mb; Da = D - Db; Ka = K - Kb;
+{Unrecognized function or variable 'Mb'.
+} 
+Kb = blkdiag(0,[4.510 -2.533 0.432; -2.533 3.292 -1.395; 0.432 -1.395 0.960])*1e4*1e3; % experimental
+Db = blkdiag(0,[676.5 -380 64.5; -380 493.8 -209.3; 64.5 -209.3 144])*1e4*1e3; % experimental
+Mb = (Db - RayDamp(2)*Kb) / RayDamp(1);
+
+Ma = M - Mb; Da = D - Db; Ka = K - Kb;
+RayDamp(1)*Ma + RayDamp(2)*Ka
+
+ans =
+
+   1.0e+09 *
+
+         0         0         0         0
+         0   -6.7647    3.7998   -0.6450
+         0    3.7998   -4.9378    2.0929
+         0   -0.6450    2.0929   -1.4399
+
+RayDamp(1)*Ma + RayDamp(2)*Ka
+
+ans =
+
+   1.0e+09 *
+
+         0         0         0         0
+         0   -6.7647    3.7998   -0.6450
+         0    3.7998   -4.9378    2.0929
+         0   -0.6450    2.0929   -1.4399
+
+Da
+
+Da =
+
+   1.0e+09 *
+
+         0         0         0         0
+         0   -6.7647    3.7998   -0.6450
+         0    3.7998   -4.9378    2.0929
+         0   -0.6450    2.0929   -1.4399
+
+nodes
+
+nodes =
+
+     0     0
+     0     1
+     0     2
+     0     3
+
+MakeMCK_ThreeStory
+Natural frequencies are 1.242, 3.85, 7.81 Hz 
+Natural frequencies (OmegaA) are 0.000, 0.00, 0.00 Hz 
+Natural frequencies (OmegaB) are 0.008, 0.01, 0.01 Hz 
+{Error using <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('save')" style="font-weight:bold">save</a>
+Variable 'f' not found.
+
+Error in <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('MakeMCK_ThreeStory', 'D:\sbkwon\Purdue_CE\Research\PhD_Objectives\MTS_ML_CSD\MTS_ML\MTS_ML\Numerical_example\ThreeStory_3dof_LG\Make_MK\MakeMCK_ThreeStory.m', 73)" style="font-weight:bold">MakeMCK_ThreeStory</a> (<a href="matlab: opentoline('D:\sbkwon\Purdue_CE\Research\PhD_Objectives\MTS_ML_CSD\MTS_ML\MTS_ML\Numerical_example\ThreeStory_3dof_LG\Make_MK\MakeMCK_ThreeStory.m',73,0)">line 73</a>)
+save('ThreeStory-INP.mat', ...
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 
+f = 0;
+
+save('ThreeStory-INP.mat', ...
+    'Ma','Mb','Ka','Kb','Da','Db','ca','cb','fa','fb','Set_load_A','Set_load_B', ...
+    'doffreeA','doffreeB','dofspecA','dofspecB','Idoffree','Idofspec','Inodes','W2SA','W2SB','S2WA','S2WB', ...
+    'NnodesA','NnodesB','nodesA','nodesB', ...
+    'M','K','D','f','doffree','dofspec','Nnodes','nodes')
+    'M','K','D','f','doffree','dofspec','Nnodes','nodes')
+     'M','K','D','f','doffree','dofspec','Nnodes','nodes')
+                                                         ↑
+{Error: Unmatched ')'. Check for missing '('.
+} 
+
+save('ThreeStory-INP.mat', ...
+    'Ma','Mb','Ka','Kb','Da','Db','ca','cb','fa','fb','Set_load_A','Set_load_B', ...
+    'doffreeA','doffreeB','dofspecA','dofspecB','Idoffree','Idofspec','Inodes','W2SA','W2SB','S2WA','S2WB', ...
+    'NnodesA','NnodesB','nodesA','nodesB', ...
+    'M','K','D','f','doffree','dofspec','Nnodes','nodes')
+Ka
+
+Ka =
+
+           0           0           0           0
+           0   112600000   -67970000    13980000
+           0   -67970000    80980000   -29050000
+           0    13980000   -29050000    17100000
+
+Ma
+
+Ma =
+
+   1.0e+10 *
+
+         0         0         0         0
+         0   -1.9111    1.0735   -0.1822
+         0    1.0735   -1.3950    0.5913
+         0   -0.1822    0.5913   -0.4068
+
+Ka(doffree,doffree)
+
+ans =
+
+   112600000   -67970000    13980000
+   -67970000    80980000   -29050000
+    13980000   -29050000    17100000
+
+(Ma(doffree,doffree))
+
+ans =
+
+   1.0e+10 *
+
+   -1.9111    1.0735   -0.1822
+    1.0735   -1.3950    0.5913
+   -0.1822    0.5913   -0.4068
+
+omegaA
+
+omegaA =
+
+   0.0000 + 0.0618i
+   0.0000 + 0.0770i
+   0.0000 + 0.0841i
+
+Ma
+
+Ma =
+
+   1.0e+10 *
+
+         0         0         0         0
+         0   -1.9111    1.0735   -0.1822
+         0    1.0735   -1.3950    0.5913
+         0   -0.1822    0.5913   -0.4068
+
+Mb
+
+Mb =
+
+   1.0e+10 *
+
+         0         0         0         0
+         0    1.9111   -1.0735    0.1822
+         0   -1.0735    1.3950   -0.5913
+         0    0.1822   -0.5913    0.4068
+
+M
+
+M =
+
+           0           0           0           0
+           0      101000           0           0
+           0           0      101000           0
+           0           0           0       73500
+
+Mb
+
+Mb =
+
+   1.0e+10 *
+
+         0         0         0         0
+         0    1.9111   -1.0735    0.1822
+         0   -1.0735    1.3950   -0.5913
+         0    0.1822   -0.5913    0.4068
+
+M-Mb
+
+ans =
+
+   1.0e+10 *
+
+         0         0         0         0
+         0   -1.9111    1.0735   -0.1822
+         0    1.0735   -1.3950    0.5913
+         0   -0.1822    0.5913   -0.4068
+
+Natural frequencies (OmegaA) are 0.000, 0.00, 1.72 Hz 
+Natural frequencies (OmegaB) are 0.826, 0.83, 0.83 Hz 
+Mb
+
+Mb =
+
+   1.0e+06 *
+
+         0         0         0         0
+         0    1.6722   -0.9393    0.1593
+         0   -0.9393    1.2206   -0.5174
+         0    0.1593   -0.5174    0.3559
+
+Ma
+
+Ma =
+
+   1.0e+06 *
+
+         0         0         0         0
+         0   -1.5712    0.9393   -0.1593
+         0    0.9393   -1.1196    0.5174
+         0   -0.1593    0.5174   -0.2824
+
+Mb
+
+Mb =
+
+   1.0e+06 *
+
+         0         0         0         0
+         0    1.6722   -0.9393    0.1593
+         0   -0.9393    1.2206   -0.5174
+         0    0.1593   -0.5174    0.3559
+
+Ma
+
+Ma =
+
+   1.0e+06 *
+
+         0         0         0         0
+         0   -1.5712    0.9393   -0.1593
+         0    0.9393   -1.1196    0.5174
+         0   -0.1593    0.5174   -0.2824
+
+RayDamp
+
+RayDamp =
+
+    0.3540
+    0.0019
+
+D
+
+D =
+
+   1.0e+05 *
+
+         0         0         0         0
+         0    3.3151   -1.7498    0.3432
+         0   -1.7498    2.4937   -0.8065
+         0    0.3432   -0.8065    0.7609
+
+Db
+
+Db =
+
+           0           0           0           0
+           0      676500     -380000       64500
+           0     -380000      493800     -209300
+           0       64500     -209300      144000
+
+D
+
+D =
+
+   1.0e+05 *
+
+         0         0         0         0
+         0    3.3151   -1.7498    0.3432
+         0   -1.7498    2.4937   -0.8065
+         0    0.3432   -0.8065    0.7609
+
+Db
+
+Db =
+
+           0           0           0           0
+           0      676500     -380000       64500
+           0     -380000      493800     -209300
+           0       64500     -209300      144000
+
+D
+
+D =
+
+   1.0e+05 *
+
+         0         0         0         0
+         0    3.3151   -1.7498    0.3432
+         0   -1.7498    2.4937   -0.8065
+         0    0.3432   -0.8065    0.7609
+
+Cfree
+
+Cfree =
+
+   1.0e+05 *
+
+    3.3151   -1.7498    0.3432
+   -1.7498    2.4937   -0.8065
+    0.3432   -0.8065    0.7609
+
+D
+
+D =
+
+   1.0e+05 *
+
+         0         0         0         0
+         0    3.3151   -1.7498    0.3432
+         0   -1.7498    2.4937   -0.8065
+         0    0.3432   -0.8065    0.7609
+
+Mb
+
+Mb =
+
+   1.0e+06 *
+
+         0         0         0         0
+         0    1.6722   -0.9393    0.1593
+         0   -0.9393    1.2206   -0.5174
+         0    0.1593   -0.5174    0.3559
+
+RayDamp(2)
+
+ans =
+
+    0.0019
+
+Mb
+
+Mb =
+
+   1.0e+06 *
+
+         0         0         0         0
+         0    1.6722   -0.9393    0.1593
+         0   -0.9393    1.2206   -0.5174
+         0    0.1593   -0.5174    0.3559
+
+M
+
+M =
+
+           0           0           0           0
+           0      101000           0           0
+           0           0      101000           0
+           0           0           0       73500
+
+M/1e6
+
+ans =
+
+         0         0         0         0
+         0    0.1010         0         0
+         0         0    0.1010         0
+         0         0         0    0.0735
+
+Natural frequencies (OmegaA) are 0.000, 0.00, 2.24 Hz 
+Natural frequencies (OmegaB) are 0.246, 0.25, 0.25 Hz 
+Natural frequencies (OmegaA) are 0.000, 0.00, 2.29 Hz 
+Natural frequencies (OmegaB) are 0.077, 0.08, 0.08 Hz 
+Natural frequencies (OmegaA) are 0.000, 0.00, 2.30 Hz 
+Natural frequencies (OmegaB) are 0.024, 0.02, 0.02 Hz 
+Natural frequencies (OmegaA) are 0.000, 0.00, 0.00 Hz 
+Natural frequencies (OmegaB) are 0.000, 0.00, 0.00 Hz 
+Natural frequencies (OmegaA) are 0.000, 0.00, 0.00 Hz 
+Natural frequencies (OmegaB) are 0.000, 0.00, 0.00 Hz 
+Mb
+
+Mb =
+
+   1.0e+05 *
+
+         0         0         0         0
+         0   -4.7840    2.6855   -0.4667
+         0    2.6855   -3.4920    1.4783
+         0   -0.4667    1.4783   -1.0183
+
+Mb
+
+Mb =
+
+   1.0e+05 *
+
+         0         0         0         0
+         0   -4.7840    2.6855   -0.4667
+         0    2.6855   -3.4920    1.4783
+         0   -0.4667    1.4783   -1.0183
+
+Ma
+
+Ma =
+
+   1.0e+05 *
+
+         0         0         0         0
+         0    5.7940   -2.6855    0.4667
+         0   -2.6855    4.5020   -1.4783
+         0    0.4667   -1.4783    1.7533
+
+Mb
+
+Mb =
+
+   1.0e+05 *
+
+         0         0         0         0
+         0   -4.7840    2.6855   -0.4667
+         0    2.6855   -3.4920    1.4783
+         0   -0.4667    1.4783   -1.0183
+
+Natural frequencies (OmegaA) are 0.000, 0.00, 0.00 Hz 
+Natural frequencies (OmegaB) are 0.000, 0.00, 0.00 Hz 
+Natural frequencies (OmegaA) are 0.000, 0.00, 1.72 Hz 
+Natural frequencies (OmegaB) are 0.826, 0.83, 0.83 Hz 
+Mb
+
+Mb =
+
+   1.0e+06 *
+
+         0         0         0         0
+         0    1.6722   -0.9393    0.1593
+         0   -0.9393    1.2206   -0.5174
+         0    0.1593   -0.5174    0.3559
+
+Ma
+
+Ma =
+
+   1.0e+06 *
+
+         0         0         0         0
+         0   -1.5712    0.9393   -0.1593
+         0    0.9393   -1.1196    0.5174
+         0   -0.1593    0.5174   -0.2824
+
+Db
+
+Db =
+
+           0           0           0           0
+           0      676500     -380000       64500
+           0     -380000      493800     -209300
+           0       64500     -209300      144000
+
+Db
+
+Db =
+
+           0           0           0           0
+           0      676500     -380000       64500
+           0     -380000      493800     -209300
+           0       64500     -209300      144000
+
+Kb
+
+Kb =
+
+           0           0           0           0
+           0    45100000   -25330000     4320000
+           0   -25330000    32920000   -13950000
+           0     4320000   -13950000     9600000
+
+Db(2,2)/Kb(2,2)
+
+ans =
+
+    0.0150
+
+Db(2,2)/Kb(2,2)*Kb
+
+ans =
+
+           0           0           0           0
+           0      676500     -379950       64800
+           0     -379950      493800     -209250
+           0       64800     -209250      144000
+
+Db(2,2)/Kb(2,2)*Kb
+
+ans =
+
+           0           0           0           0
+           0      676500     -379950       64800
+           0     -379950      493800     -209250
+           0       64800     -209250      144000
+
+Db(2,3)/Kb(2,3)*Kb - Db
+
+ans =
+
+         0         0         0         0
+         0   89.0249         0  308.5274
+         0         0   64.9822   22.4635
+         0  308.5274   22.4635   18.9499
+
+average([Db(2,3)/Kb(2,3),Db(4,3)/Kb(4,3),Db(2,4)/Kb(2,4)])
+{Unrecognized function or variable 'average'.
+} 
+a
+{Unrecognized function or variable 'a'.
+} 
+average([Db(2,3)/Kb(2,3),Db(4,3)/Kb(4,3),Db(2,4)/Kb(2,4)])
+{Unrecognized function or variable 'average'.
+} 
+mean([Db(2,3)/Kb(2,3),Db(4,3)/Kb(4,3),Db(2,4)/Kb(2,4)])
+
+ans =
+
+    0.0150
+
+mean([Db(2,3)/Kb(2,3),Db(4,3)/Kb(4,3),Db(2,4)/Kb(2,4)])*Kb - Db
+
+ans =
+
+         0         0         0         0
+         0 -960.4236  589.4131  208.0038
+         0  589.4131 -701.0453  347.0712
+         0  208.0038  347.0712 -204.4361
+
+mean([Db(2,3)/Kb(2,3),Db(4,3)/Kb(4,3),Db(2,4)/Kb(2,4)])
+
+ans =
+
+    0.0150
+
+Db(2,3)/Kb(2,3)
+
+ans =
+
+    0.0150
+
+mean([Db(2,3)/Kb(2,3),Db(4,3)/Kb(4,3),Db(2,4)/Kb(2,4)])
+
+ans =
+
+    0.0150
+
+mean([Db(2,3)/Kb(2,3),Db(4,3)/Kb(4,3),Db(2,4)/Kb(2,4)]')
+
+ans =
+
+    0.0150
+
+Db(2,4)/Kb(2,4)
+
+ans =
+
+    0.0149
+
+Db(4,3)/Kb(4,3)
+
+ans =
+
+    0.0150
+
+Db./Kb
+
+ans =
+
+       NaN       NaN       NaN       NaN
+       NaN    0.0150    0.0150    0.0149
+       NaN    0.0150    0.0150    0.0150
+       NaN    0.0149    0.0150    0.0150
+
+Db-0.15*Kb
+
+ans =
+
+           0           0           0           0
+           0    -6088500     3419500     -583500
+           0     3419500    -4444200     1883200
+           0     -583500     1883200    -1296000
+
+Db-0.015*Kb
+
+ans =
+
+     0     0     0     0
+     0     0   -50  -300
+     0   -50     0   -50
+     0  -300   -50     0
+
+Db-0.014*Kb
+
+ans =
+
+           0           0           0           0
+           0       45100      -25380        4020
+           0      -25380       32920      -14000
+           0        4020      -14000        9600
+
+Db-0.0149*Kb
+
+ans =
+
+           0           0           0           0
+           0        4510       -2583         132
+           0       -2583        3292       -1445
+           0         132       -1445         960
+
+Db(4,3)/Kb(4,3),
+
+ans =
+
+    0.0150
+
+Db(4,3)/Kb(4,3)
+
+ans =
+
+    0.0150
+
+format long
+Db(4,3)/Kb(4,3)
+
+ans =
+
+   0.015003584229391
+
+Db(2,3)/Kb(2,3)
+
+ans =
+
+   0.015001973943940
+
+Db-0.015002*Kb
+
+ans =
+
+   1.0e+02 *
+
+                   0                   0                   0                   0
+                   0  -0.901999999999534   0.006599999999744  -3.086399999999994
+                   0   0.006599999999744  -0.658399999999674  -0.221000000000058
+                   0  -3.086399999999994  -0.221000000000058  -0.192000000000116
+
+format short
+Db-0.015002*Kb
+
+ans =
+
+         0         0         0         0
+         0  -90.2000    0.6600 -308.6400
+         0    0.6600  -65.8400  -22.1000
+         0 -308.6400  -22.1000  -19.2000
+
+RayDamp(2)
+
+ans =
+
+    0.0019
+
+MakeMCK_MM
+[Warning: Invalid file filter FE2d*.txt] 
+First five natural frequencies are 3.536, 19.92, 33.79, 36.80, 48.29 Hz 
+<a href="matlab: opentoline('D:\sbkwon\Purdue_CE\Research\PhD_Objectives\MTS_ML_CSD\MTS_ML\MTS_ML\Numerical_example\Metamaterial_LG\Make_MK\MakeMCK_MM.m',37,1)">37  </a>RayDamp = [1, omega(1)^2; 1, omega(nCutOff)^2]\[2*zeta1*omega(1); 2*zeta1*omega(nCutOff)];

@@ -1,0 +1,175 @@
+
+T =
+
+  3×4 <a href="matlab:helpPopup('table')" style="font-weight:bold">table</a>
+
+            <strong>Method</strong>             <strong>Rel. Max. Err. - d,v,a (\%)</strong>    <strong>Rel. Avg. Err. - d,v,a (\%)</strong>             <strong>Max. Drift - d,v,a</strong>         
+    <strong>_______________________</strong>    <strong>___________________________</strong>    <strong>___________________________</strong>    <strong>____________________________________</strong>
+
+    {'UTS'                }    58.793    60.675     10.15     11.844    13.617    2.9884            0             0             0
+    {'MTS'                }    93.978    117.68    21.103     10.115    13.757    4.5559     0.049162    2.2204e-14       0.80088
+    {'ML-MTS-L-stiff-flex'}    139.93    193.37    32.753     4.8138    6.0772    1.3944            0             0             0
+
+
+T =
+
+  2×3 <a href="matlab:helpPopup('table')" style="font-weight:bold">table</a>
+
+            <strong>Method</strong>             <strong>Rel. Max. Err. - L (\%)</strong>    <strong>Rel. Avg. Err. - L (\%)</strong>
+    <strong>_______________________</strong>    <strong>_______________________</strong>    <strong>_______________________</strong>
+
+    {'MTS'                }            151.29                     43.328         
+    {'ML-MTS-L-stiff-flex'}            3.1864                     1.0261         
+
+
+T =
+
+  3×4 <a href="matlab:helpPopup('table')" style="font-weight:bold">table</a>
+
+            <strong>Method</strong>             <strong>Rel. Max. Err. - d,v,a (\%)</strong>    <strong>Rel. Avg. Err. - d,v,a (\%)</strong>             <strong>Max. Drift - d,v,a</strong>         
+    <strong>_______________________</strong>    <strong>___________________________</strong>    <strong>___________________________</strong>    <strong>____________________________________</strong>
+
+    {'UTS'                }    58.793    60.675     10.15     11.844    13.617    2.9884            0             0             0
+    {'MTS'                }    93.978    117.68    21.103     10.115    13.757    4.5559     0.049162    2.2204e-14       0.80088
+    {'ML-MTS-L-stiff-flex'}    139.93    193.37    32.753     4.8138    6.0772    1.3944            0             0             0
+
+
+T =
+
+  2×3 <a href="matlab:helpPopup('table')" style="font-weight:bold">table</a>
+
+            <strong>Method</strong>             <strong>Rel. Max. Err. - L (\%)</strong>    <strong>Rel. Avg. Err. - L (\%)</strong>
+    <strong>_______________________</strong>    <strong>_______________________</strong>    <strong>_______________________</strong>
+
+    {'MTS'                }            151.29                     43.328         
+    {'ML-MTS-L-stiff-flex'}            3.1864                     1.0261         
+
+
+T =
+
+  3×4 <a href="matlab:helpPopup('table')" style="font-weight:bold">table</a>
+
+            <strong>Method</strong>              <strong>Rel. Max. Err. - d,v,a (\%)</strong>      <strong>Rel. Avg. Err. - d,v,a (\%)</strong>              <strong>Max. Drift - d,v,a</strong>         
+    <strong>_______________________</strong>    <strong>_____________________________</strong>    <strong>_____________________________</strong>    <strong>____________________________________</strong>
+
+    {'UTS'                }    0.89908     1.1951    0.17833    0.24934    0.27159     0.0611           0             0             0
+    {'MTS'                }     93.978     117.66     21.103     10.115     13.755     4.5559    0.049162    2.2204e-14       0.80088
+    {'ML-MTS-L-stiff-flex'}     139.93     193.34     32.753     4.8138     6.0762     1.3944           0             0             0
+
+
+T =
+
+  2×3 <a href="matlab:helpPopup('table')" style="font-weight:bold">table</a>
+
+            <strong>Method</strong>             <strong>Rel. Max. Err. - L (\%)</strong>    <strong>Rel. Avg. Err. - L (\%)</strong>
+    <strong>_______________________</strong>    <strong>_______________________</strong>    <strong>_______________________</strong>
+
+    {'MTS'                }            151.29                     43.328         
+    {'ML-MTS-L-stiff-flex'}            3.1864                     1.0261         
+
+
+T =
+
+  3×4 <a href="matlab:helpPopup('table')" style="font-weight:bold">table</a>
+
+            <strong>Method</strong>              <strong>Rel. Max. Err. - d,v,a (\%)</strong>      <strong>Rel. Avg. Err. - d,v,a (\%)</strong>              <strong>Max. Drift - d,v,a</strong>         
+    <strong>_______________________</strong>    <strong>_____________________________</strong>    <strong>_____________________________</strong>    <strong>____________________________________</strong>
+
+    {'UTS'                }    0.89908     1.1951    0.17833    0.24934    0.27159     0.0611           0             0             0
+    {'MTS'                }     93.978     117.66     21.103     10.115     13.755     4.5559    0.049162    2.2204e-14       0.80088
+    {'ML-MTS-L-stiff-flex'}     90.929     141.22      21.41      3.895     5.3202     1.1493           0             0             0
+
+
+T =
+
+  2×3 <a href="matlab:helpPopup('table')" style="font-weight:bold">table</a>
+
+            <strong>Method</strong>             <strong>Rel. Max. Err. - L (\%)</strong>    <strong>Rel. Avg. Err. - L (\%)</strong>
+    <strong>_______________________</strong>    <strong>_______________________</strong>    <strong>_______________________</strong>
+
+    {'MTS'                }            151.29                     43.328         
+    {'ML-MTS-L-stiff-flex'}            3.1864                     1.0261         
+
+
+T =
+
+  3×4 <a href="matlab:helpPopup('table')" style="font-weight:bold">table</a>
+
+            <strong>Method</strong>              <strong>Rel. Max. Err. - d,v,a (\%)</strong>      <strong>Rel. Avg. Err. - d,v,a (\%)</strong>              <strong>Max. Drift - d,v,a</strong>         
+    <strong>_______________________</strong>    <strong>_____________________________</strong>    <strong>_____________________________</strong>    <strong>____________________________________</strong>
+
+    {'UTS'                }    0.89908     1.1951    0.17833    0.24934    0.27159     0.0611           0             0             0
+    {'MTS'                }     93.978     117.66     21.103     10.115     13.755     4.5559    0.049162    2.2204e-14       0.80088
+    {'ML-MTS-L-stiff-flex'}     139.93     193.34     32.753     4.8138     6.0762     1.3944           0             0             0
+
+
+T =
+
+  2×3 <a href="matlab:helpPopup('table')" style="font-weight:bold">table</a>
+
+            <strong>Method</strong>             <strong>Rel. Max. Err. - L (\%)</strong>    <strong>Rel. Avg. Err. - L (\%)</strong>
+    <strong>_______________________</strong>    <strong>_______________________</strong>    <strong>_______________________</strong>
+
+    {'MTS'                }            151.29                     43.328         
+    {'ML-MTS-L-stiff-flex'}            3.1864                     1.0261         
+
+
+T =
+
+  3×4 <a href="matlab:helpPopup('table')" style="font-weight:bold">table</a>
+
+            <strong>Method</strong>              <strong>Rel. Max. Err. - d,v,a (\%)</strong>      <strong>Rel. Avg. Err. - d,v,a (\%)</strong>              <strong>Max. Drift - d,v,a</strong>         
+    <strong>_______________________</strong>    <strong>_____________________________</strong>    <strong>_____________________________</strong>    <strong>____________________________________</strong>
+
+    {'UTS'                }    0.89908     1.1951    0.17833    0.24934    0.27159     0.0611           0             0             0
+    {'MTS'                }     93.978     117.66     21.103     10.115     13.755     4.5559    0.049162    2.2204e-14       0.80088
+    {'ML-MTS-L-stiff-flex'}     175.87      242.2     40.249     6.6354     8.1285      1.952           0             0             0
+
+
+T =
+
+  2×3 <a href="matlab:helpPopup('table')" style="font-weight:bold">table</a>
+
+            <strong>Method</strong>             <strong>Rel. Max. Err. - L (\%)</strong>    <strong>Rel. Avg. Err. - L (\%)</strong>
+    <strong>_______________________</strong>    <strong>_______________________</strong>    <strong>_______________________</strong>
+
+    {'MTS'                }            151.29                     43.328         
+    {'ML-MTS-L-stiff-flex'}            3.1864                     1.0261         
+
+
+T =
+
+  4×4 <a href="matlab:helpPopup('table')" style="font-weight:bold">table</a>
+
+            <strong>Method</strong>              <strong>Rel. Max. Err. - d,v,a (\%)</strong>      <strong>Rel. Avg. Err. - d,v,a (\%)</strong>              <strong>Max. Drift - d,v,a</strong>         
+    <strong>_______________________</strong>    <strong>_____________________________</strong>    <strong>_____________________________</strong>    <strong>____________________________________</strong>
+
+    {'UTS'                }    0.89908     1.1951    0.17833    0.24934    0.27159     0.0611           0             0             0
+    {'MTS'                }     93.978     117.66     21.103     10.115     13.755     4.5559    0.049162    2.2204e-14       0.80088
+    {'ML-MTS-L-stiff-flex'}     175.87      242.2     40.249     6.6354     8.1285      1.952           0             0             0
+    {'ML-MTS-d'           }     110.68     152.34     27.092     3.6946     7.0281     1.8917      1.4306       0.62475       0.81943
+
+
+T =
+
+  4×4 <a href="matlab:helpPopup('table')" style="font-weight:bold">table</a>
+
+            <strong>Method</strong>              <strong>Rel. Max. Err. - d,v,a (\%)</strong>      <strong>Rel. Avg. Err. - d,v,a (\%)</strong>              <strong>Max. Drift - d,v,a</strong>         
+    <strong>_______________________</strong>    <strong>_____________________________</strong>    <strong>_____________________________</strong>    <strong>____________________________________</strong>
+
+    {'UTS'                }    0.89908     1.1951    0.17833    0.24934    0.27159     0.0611           0             0             0
+    {'MTS'                }     93.978     117.66     21.103     10.115     13.755     4.5559    0.049162    2.2204e-14       0.80088
+    {'ML-MTS-L-stiff-flex'}     175.87      242.2     40.249     6.6354     8.1285      1.952           0             0             0
+    {'ML-MTS-d'           }     110.68     152.34     27.092     3.6946     7.0281     1.8917      1.4306       0.62475       0.81943
+
+
+T =
+
+  2×3 <a href="matlab:helpPopup('table')" style="font-weight:bold">table</a>
+
+            <strong>Method</strong>             <strong>Rel. Max. Err. - L (\%)</strong>    <strong>Rel. Avg. Err. - L (\%)</strong>
+    <strong>_______________________</strong>    <strong>_______________________</strong>    <strong>_______________________</strong>
+
+    {'MTS'                }            151.29                     43.328         
+    {'ML-MTS-L-stiff-flex'}            3.1864                     1.0261         
+

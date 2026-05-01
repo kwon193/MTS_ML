@@ -1,0 +1,105 @@
+**Elapsed Time for training NN:
+Layers:
+
+ans = 
+
+  6×1 <a href="matlab:helpPopup('nnet.cnn.layer.Layer')" style="font-weight:bold">Layer</a> array with layers:
+
+     1   'sequenceinput'   Sequence Input    Sequence input with 1 dimensions
+     2   'lstm_1'          LSTM              LSTM with 128 hidden units
+     3   'lstm_2'          LSTM              LSTM with 128 hidden units
+     4   'fc_1'            Fully Connected   128 fully connected layer
+     5   'layer'           Tanh              Hyperbolic tangent
+     6   'fc_2'            Fully Connected   22 fully connected layer
+Elapsed time:
+Elapsed time is 20699.107751 seconds.
+**
+
+
+ans = 
+
+  <a href="matlab:helpPopup('struct')" style="font-weight:bold">struct</a> with fields:
+
+        Time_ini_A: 0.0034
+        Time_ini_B: 6.1720e-04
+          kron_ini: 2.9230e-04
+           SAV_ini: 0
+       MTS_2step_A: 0.0065
+       MTS_2step_B: 0.0012
+    MTS_2step_Hmat: 0.0017
+       MTS_1step_A: 0.8766
+       MTS_1step_B: 1.0394
+         MTS_3step: 0.0328
+       MTS_4step_A: 0.8714
+       MTS_4step_B: 1.0296
+               SAV: 0
+           MTS_ini: 0.0043
+         MTS_1step: 1.9161
+         MTS_2step: 0.0094
+         MTS_4step: 1.9010
+             Total: 3.8636
+
+
+ans = 
+
+  <a href="matlab:helpPopup('struct')" style="font-weight:bold">struct</a> with fields:
+
+        MTS_NN: 0.1222
+    Time_ini_A: 0.0031
+    Time_ini_B: 5.6910e-04
+       SAV_ini: 0
+             A: 0.8901
+             B: 1.0803
+          A_NN: 0
+          B_NN: 0.0165
+           SAV: 0
+       MTS_ini: 0.0036
+           MTS: 1.9704
+         Total: 2.0963
+
+**Elapsed Time for solving problems:
+Conventional MTS - 4.028142 sec 
+ML-MTS - 2.523905 sec 
+
+ElapsedTime = 
+
+  <a href="matlab:helpPopup('struct')" style="font-weight:bold">struct</a> with fields:
+
+        Time_ini_A: 0.0039
+        Time_ini_B: 6.7960e-04
+          kron_ini: 1.2610e-04
+           SAV_ini: 0
+       MTS_2step_A: 0.0072
+       MTS_2step_B: 0.0016
+    MTS_2step_Hmat: 0.0013
+       MTS_1step_A: 0.9072
+       MTS_1step_B: 1.0857
+         MTS_3step: 0.0346
+       MTS_4step_A: 0.8957
+       MTS_4step_B: 1.0901
+               SAV: 0
+           MTS_ini: 0.0047
+         MTS_1step: 1.9930
+         MTS_2step: 0.0100
+         MTS_4step: 1.9858
+             Total: 4.0281
+
+
+ElapsedTime_NN = 
+
+  <a href="matlab:helpPopup('struct')" style="font-weight:bold">struct</a> with fields:
+
+        MTS_NN: 0.5965
+    Time_ini_A: 0.0037
+    Time_ini_B: 5.9110e-04
+       SAV_ini: 0
+             A: 0.8760
+             B: 1.0472
+          A_NN: 0
+          B_NN: 0.0165
+           SAV: 0
+       MTS_ini: 0.0043
+           MTS: 1.9232
+         Total: 2.5239
+
+**<a href="matlab: opentoline('D:\sbkwon\Purdue_CE\Research\PhD_Objectives\MTS_ML_CSD\MTS_ML\MTS_ML\Numerical_example\main_Solver_Seq2Seq_v2.m',195,1)">195 </a>Plotting_MTS_MLMTS_w_ref

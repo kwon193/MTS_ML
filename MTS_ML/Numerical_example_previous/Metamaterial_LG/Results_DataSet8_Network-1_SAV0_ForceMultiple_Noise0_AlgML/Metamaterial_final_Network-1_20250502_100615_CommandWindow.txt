@@ -1,0 +1,109 @@
+Layers:
+
+ans = 
+
+  11×1 <a href="matlab:helpPopup('nnet.cnn.layer.Layer')" style="font-weight:bold">Layer</a> array with layers:
+
+     1   'sequenceinput'   Sequence Input    Sequence input with 1 dimensions
+     2   'lstm_1'          LSTM              LSTM with 32 hidden units
+     3   'relu_1'          ReLU              ReLU
+     4   'lstm_2'          LSTM              LSTM with 32 hidden units
+     5   'relu_2'          ReLU              ReLU
+     6   'lstm_3'          LSTM              LSTM with 32 hidden units
+     7   'relu_3'          ReLU              ReLU
+     8   'lstm_4'          LSTM              LSTM with 32 hidden units
+     9   'relu_4'          ReLU              ReLU
+    10   'lstm_5'          LSTM              LSTM with 32 hidden units
+    11   'fc'              Fully Connected   15 fully connected layer
+Elapsed time:
+Elapsed time is 1263.969672 seconds.
+**
+
+
+ans = 
+
+  <a href="matlab:helpPopup('struct')" style="font-weight:bold">struct</a> with fields:
+
+        Time_ini_A: 0.0025
+        Time_ini_B: 6.8200e-04
+          kron_ini: 0.0014
+           SAV_ini: 0
+       MTS_2step_A: 0.0034
+       MTS_2step_B: 5.6000e-04
+    MTS_2step_Hmat: 8.9200e-04
+       MTS_1step_A: 0.3787
+       MTS_1step_B: 0.6803
+         MTS_3step: 0.0266
+       MTS_4step_A: 0.3770
+       MTS_4step_B: 0.6814
+               SAV: 0
+           MTS_ini: 0.0047
+         MTS_1step: 1.0590
+         MTS_2step: 0.0049
+         MTS_4step: 1.0584
+             Total: 2.1536
+
+
+ans = 
+
+  <a href="matlab:helpPopup('struct')" style="font-weight:bold">struct</a> with fields:
+
+        MTS_NN: 0.4485
+    Time_ini_A: 0.0018
+    Time_ini_B: 7.0800e-04
+       SAV_ini: 0
+             A: 0.3674
+             B: 0.6714
+          A_NN: 0
+          B_NN: 0.0088
+           SAV: 0
+       MTS_ini: 0.0025
+           MTS: 1.0387
+         Total: 1.4897
+
+**Elapsed Time for solving problems:
+Conventional MTS - 2.153595 sec 
+ML-MTS - 1.489665 sec 
+
+ElapsedTime = 
+
+  <a href="matlab:helpPopup('struct')" style="font-weight:bold">struct</a> with fields:
+
+        Time_ini_A: 0.0025
+        Time_ini_B: 6.8200e-04
+          kron_ini: 0.0014
+           SAV_ini: 0
+       MTS_2step_A: 0.0034
+       MTS_2step_B: 5.6000e-04
+    MTS_2step_Hmat: 8.9200e-04
+       MTS_1step_A: 0.3787
+       MTS_1step_B: 0.6803
+         MTS_3step: 0.0266
+       MTS_4step_A: 0.3770
+       MTS_4step_B: 0.6814
+               SAV: 0
+           MTS_ini: 0.0047
+         MTS_1step: 1.0590
+         MTS_2step: 0.0049
+         MTS_4step: 1.0584
+             Total: 2.1536
+
+
+ElapsedTime_NN = 
+
+  <a href="matlab:helpPopup('struct')" style="font-weight:bold">struct</a> with fields:
+
+        MTS_NN: 0.4485
+    Time_ini_A: 0.0018
+    Time_ini_B: 7.0800e-04
+       SAV_ini: 0
+             A: 0.3674
+             B: 0.6714
+          A_NN: 0
+          B_NN: 0.0088
+           SAV: 0
+       MTS_ini: 0.0025
+           MTS: 1.0387
+         Total: 1.4897
+
+**

@@ -1,0 +1,136 @@
+Layers:
+
+layers = 
+
+  7×1 <a href="matlab:helpPopup('nnet.cnn.layer.Layer')" style="font-weight:bold">Layer</a> array with layers:
+
+     1   ''   Sequence Input    Sequence input with 1 dimensions
+     2   ''   LSTM              LSTM with 64 hidden units
+     3   ''   ReLU              ReLU
+     4   ''   LSTM              LSTM with 64 hidden units
+     5   ''   ReLU              ReLU
+     6   ''   LSTM              LSTM with 64 hidden units
+     7   ''   Fully Connected   11 fully connected layer
+Elapsed time:
+Elapsed time is 1701.283212 seconds.
+<a href="matlab: opentoline('/home/iisl/Documents/kwon193/MTS_ML/Numerical_example/etc/Select_DataSet_final_2.m',29,1)">29  </a>if Check_NN_opt
+if system_dependent('IsDebugMode')==1, dbcont; end
+**
+
+if system_dependent('IsDebugMode')==1, dbcont; end
+
+ans = 
+
+  <a href="matlab:helpPopup('struct')" style="font-weight:bold">struct</a> with fields:
+
+        Time_ini_A: 0.0012
+        Time_ini_B: 4.0200e-04
+          kron_ini: 1.7300e-04
+           SAV_ini: 0
+       MTS_2step_A: 0.0022
+       MTS_2step_B: 3.2000e-04
+    MTS_2step_Hmat: 4.3900e-04
+       MTS_1step_A: 0.1303
+       MTS_1step_B: 0.4711
+         MTS_3step: 0.0142
+       MTS_4step_A: 0.1280
+       MTS_4step_B: 0.4709
+               SAV: 0
+           MTS_ini: 0.0018
+         MTS_1step: 0.6014
+         MTS_2step: 0.0030
+         MTS_4step: 0.5989
+             Total: 1.2193
+
+
+ans = 
+
+  <a href="matlab:helpPopup('struct')" style="font-weight:bold">struct</a> with fields:
+
+        MTS_NN: 0.3366
+    Time_ini_A: 9.3700e-04
+    Time_ini_B: 3.9600e-04
+       SAV_ini: 0
+             A: 0.1247
+             B: 0.5200
+          A_NN: 0
+          B_NN: 0.0257
+           SAV: 0
+       MTS_ini: 0.0013
+           MTS: 0.6447
+         Total: 0.9826
+
+**Elapsed Time for solving problems:
+Conventional MTS - 1.219310 sec 
+ML-MTS - 0.982605 sec 
+
+ElapsedTime = 
+
+  <a href="matlab:helpPopup('struct')" style="font-weight:bold">struct</a> with fields:
+
+        Time_ini_A: 0.0012
+        Time_ini_B: 4.0200e-04
+          kron_ini: 1.7300e-04
+           SAV_ini: 0
+       MTS_2step_A: 0.0022
+       MTS_2step_B: 3.2000e-04
+    MTS_2step_Hmat: 4.3900e-04
+       MTS_1step_A: 0.1303
+       MTS_1step_B: 0.4711
+         MTS_3step: 0.0142
+       MTS_4step_A: 0.1280
+       MTS_4step_B: 0.4709
+               SAV: 0
+           MTS_ini: 0.0018
+         MTS_1step: 0.6014
+         MTS_2step: 0.0030
+         MTS_4step: 0.5989
+             Total: 1.2193
+
+
+ElapsedTime_NN = 
+
+  <a href="matlab:helpPopup('struct')" style="font-weight:bold">struct</a> with fields:
+
+        MTS_NN: 0.3366
+    Time_ini_A: 9.3700e-04
+    Time_ini_B: 3.9600e-04
+       SAV_ini: 0
+             A: 0.1247
+             B: 0.5200
+          A_NN: 0
+          B_NN: 0.0257
+           SAV: 0
+       MTS_ini: 0.0013
+           MTS: 0.6447
+         Total: 0.9826
+
+**{Operation terminated by user during alternatePrintPath
+
+
+In alternatePrintPath
+
+In alternatePrintPath
+
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('print', '/home/iisl/Documents/MATLAB/R2024b/toolbox/matlab/graphics/graphics/printing/print.m', 90)" style="font-weight:bold">print</a> (<a href="matlab: opentoline('/home/iisl/Documents/MATLAB/R2024b/toolbox/matlab/graphics/graphics/printing/print.m',90,0)">line 90</a>)
+pj = alternatePrintPath(pj);
+     ^^^^^^^^^^^^^^^^^^^^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('saveas', '/home/iisl/Documents/MATLAB/R2024b/toolbox/matlab/general/saveas.m', 181)" style="font-weight:bold">saveas</a> (<a href="matlab: opentoline('/home/iisl/Documents/MATLAB/R2024b/toolbox/matlab/general/saveas.m',181,0)">line 181</a>)
+        print( h, name, ['-d' dev{i}] )
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('Plotting_MTS_MLMTS_w_ref', '/home/iisl/Documents/kwon193/MTS_ML/Numerical_example/etc/Plotting_MTS_MLMTS_w_ref.m', 27)" style="font-weight:bold">Plotting_MTS_MLMTS_w_ref</a> (<a href="matlab: opentoline('/home/iisl/Documents/kwon193/MTS_ML/Numerical_example/etc/Plotting_MTS_MLMTS_w_ref.m',27,0)">line 27</a>)
+            saveas(gcf,strcat(Save_folder_name,'Lambda_idof',num2str(idof),'.png'))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('main_Solver_final', '/home/iisl/Documents/kwon193/MTS_ML/Numerical_example/main_Solver_final.m', 255)" style="font-weight:bold">main_Solver_final</a> (<a href="matlab: opentoline('/home/iisl/Documents/kwon193/MTS_ML/Numerical_example/main_Solver_final.m',255,0)">line 255</a>)
+Plotting_MTS_MLMTS_w_ref
+^^^^^^^^^^^^^^^^^^^^^^^^
+} 
+FinalLoss
+main_Solver_final
+[Warning: Name is nonexistent or not a directory: /home/iisl/Documents/kwon193/MTS_ML/Numerical_example/etc/../../../Mode_superposition] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('path', '/home/iisl/Documents/MATLAB/R2024b/toolbox/matlab/general/path.m', 109)" style="font-weight:bold">path</a> (<a href="matlab: opentoline('/home/iisl/Documents/MATLAB/R2024b/toolbox/matlab/general/path.m',109,0)">line 109</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('addpath>doPathAddition', '/home/iisl/Documents/MATLAB/R2024b/toolbox/matlab/general/addpath.m', 126)" style="font-weight:bold">addpath>doPathAddition</a> (<a href="matlab: opentoline('/home/iisl/Documents/MATLAB/R2024b/toolbox/matlab/general/addpath.m',126,0)">line 126</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('addpath', '/home/iisl/Documents/MATLAB/R2024b/toolbox/matlab/general/addpath.m', 90)" style="font-weight:bold">addpath</a> (<a href="matlab: opentoline('/home/iisl/Documents/MATLAB/R2024b/toolbox/matlab/general/addpath.m',90,0)">line 90</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('addingpath', '/home/iisl/Documents/kwon193/MTS_ML/Numerical_example/etc/addingpath.m', 4)" style="font-weight:bold">addingpath</a> (<a href="matlab: opentoline('/home/iisl/Documents/kwon193/MTS_ML/Numerical_example/etc/addingpath.m',4,0)">line 4</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('run', '/home/iisl/Documents/MATLAB/R2024b/toolbox/matlab/lang/run.m', 112)" style="font-weight:bold">run</a> (<a href="matlab: opentoline('/home/iisl/Documents/MATLAB/R2024b/toolbox/matlab/lang/run.m',112,0)">line 112</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('main_Solver_final', '/home/iisl/Documents/kwon193/MTS_ML/Numerical_example/main_Solver_final.m', 113)" style="font-weight:bold">main_Solver_final</a> (<a href="matlab: opentoline('/home/iisl/Documents/kwon193/MTS_ML/Numerical_example/main_Solver_final.m',113,0)">line 113</a>)] 

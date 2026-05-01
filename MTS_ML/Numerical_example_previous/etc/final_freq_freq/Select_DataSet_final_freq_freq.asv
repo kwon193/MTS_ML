@@ -1,0 +1,80 @@
+% Training NN
+Train_NN_freq_freq
+NNnet.net = net; 
+% Compare results
+if Net_type == 1
+    [Yfreq_Valid,Ycoeff_Valid] = forward(net,x_Valid);
+    w0_ = w0(1:Nhfreq);
+    zetan_ = zetan(1:Nhfreq);
+    
+    wf = dlarray(x_Valid(Nffreq+1:end,:),"CB");
+    wd = w0_.*abs(sqrt(1-zetan_.^2));
+    zetaw0 = zetan_.*w0_;
+    deltad = Yfreq_Valid(0*Nhfreq+(1:Nhfreq),:);
+    delta0 = Yfreq_Valid(1*Nhfreq+(1:Nhfreq),:);
+    deltaf = Yfreq_Valid(2*Nhfreq+(1:Nffreq),:);
+    
+    wf_cor = wf.*(1+deltaf);
+    wd_cor = wd.*(1+deltad);
+    zetaw0_cor = zetaw0.*(1+delta0);
+elseif Net_type == 2
+    [Ycoeff_Valid] = forward(net,x_Valid);
+    w0_ = w0(1:Nhfreq);
+    zetan_ = zetan(1:Nhfreq);
+    
+    wf = dlarray(x_Valid(Nffreq+1:end,:),"CB");
+    wd = w0_.*abs(sqrt(1-zetan_.^2));
+    zetaw0 = zetan_.*w0_;
+    
+    wf_cor = wf;
+    wd_cor = wd;
+    zetaw0_cor = zetaw0;
+end
+
+Ad = Ycoeff_Valid(0*Nhfreq*nIdof+(1:Nhfreq*nIdof),:);
+Bd = Ycoeff_Valid(1*Nhfreq*nIdof+(1:Nhfreq*nIdof),:);
+Af = Ycoeff_Valid(2*Nhfreq*nIdof+(1:Nffreq*nIdof),:);
+Bf = Ycoeff_Valid(2*Nhfreq*nIdof+Nffreq*nIdof+(1:Nffreq*nIdof),:);
+LPred = dlarray(zeros(size(L_Valid)),"CBT");
+for n = 1:Nhfreq
+    LPred = LPred + exp(-zetaw0(n,:).*T_array).*(Ad(n:Nhfreq:end,:).*sin(wd_cor(n,:).*T_array)+Bd(n:Nhfreq:end,:).*cos(wd_cor(n,:).*T_array));
+end
+for n = 1:Nffreq
+    LPred = LPred + Af(n:Nffreq:end,:).*sin(wf_cor(n,:).*T_array)+Bf(n:Nffreq:end,:).*cos(wf_cor(n,:).*T_array);
+end
+loss = l2loss(LPred,L_Valid);
+
+indbatch = 1;
+indIdof = 3;
+Tdata = extractdata(T_array);
+Xdata = reshape(extractdata(L_Valid(indIdof,indbatch,:)),1,[]);
+XdataPred = reshape(extractdata(LPred(indIdof,indbatch,:)),1,[]);
+[Freq,P1] = FFT1side(Tdata,Xdata);
+[FreqPred,P1Pred] = FFT1side(Tdata,XdataPred);
+figure; subplot(2,1,1); plot(Tdata,Xdata,'k',Tdata,XdataPred,'r:')
+subplot(2,1,2); plot(Freq,abs(P1),'k',FreqPred,abs(P1Pred),'r:')
+
+
+currentfig = findall(groot,'Tag','DEEPMONITOR_UIFIGURE');
+if ~isempty(currentfig)
+    if Save_TrainingProgess_opt
+        savefig(currentfig,strcat(Save_folder_name,'TrainingProgress.fig'))
+    end
+end
+
+NNnet.DataSet_opt = DataSet_opt;
+
+if Check_NN_opt
+    answer = questdlg("Continue?", "Continue?", "Yes","No","Yes");
+    switch answer
+        case 'Yes'
+            delete(findall(0));
+        case 'No'
+            error('Need to imporve Network');
+    end
+else
+    delete(findall(0));
+end
+
+fprintf('**\n\n');
+

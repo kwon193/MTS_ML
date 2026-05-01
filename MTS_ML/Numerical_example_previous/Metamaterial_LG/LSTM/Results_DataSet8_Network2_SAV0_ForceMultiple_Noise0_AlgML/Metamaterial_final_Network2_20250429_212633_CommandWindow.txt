@@ -1,0 +1,153 @@
+Layers:
+
+layers = 
+
+  5×1 <a href="matlab:helpPopup('nnet.cnn.layer.Layer')" style="font-weight:bold">Layer</a> array with layers:
+
+     1   ''   Sequence Input    Sequence input with 1 dimensions
+     2   ''   LSTM              LSTM with 16 hidden units
+     3   ''   ReLU              ReLU
+     4   ''   LSTM              LSTM with 16 hidden units
+     5   ''   Fully Connected   11 fully connected layer
+Elapsed time:
+Elapsed time is 545.120803 seconds.
+<a href="matlab: opentoline('/home/iisl/Documents/kwon193/MTS_ML/Numerical_example/etc/Select_DataSet_final_2.m',29,1)">29  </a>if Check_NN_opt
+if system_dependent('IsDebugMode')==1, dbcont; end
+**
+
+if system_dependent('IsDebugMode')==1, dbquit; end
+FinalLoss
+<a href="matlab: opentoline('/home/iisl/Documents/kwon193/MTS_ML/Numerical_example/Metamaterial_final/Results_DataSet8_Network1_SAV0_ForceMultiple_Noise0_AlgML/FinalLoss.m',18,1)">18  </a>    axObjs = fig1.Children;
+if system_dependent('IsDebugMode')==1, dbstep; end
+if system_dependent('IsDebugMode')==1, dbstep; end
+dataObjs
+
+dataObjs = 
+
+  2×1 <a href="matlab:helpview ([docroot '/matlab/creating_plots/creating_plots.map'],'heterogeneous_graphics_arrays')">graphics</a> array:
+
+  Panel         (EXPERIMENT_MULTIAXES_MAINCOMPONENT)
+  GridLayout
+
+if system_dependent('IsDebugMode')==1, dbstep; end
+dataObjs
+
+dataObjs = 
+
+  <a href="matlab:helpPopup('matlab.graphics.layout.TiledChartLayout')" style="font-weight:bold">TiledChartLayout</a> with properties:
+
+    TileArrangement: 'vertical'
+           GridSize: [1 1]
+            Padding: 'tight'
+        TileSpacing: 'compact'
+
+  Show <a href="matlab:if exist('dataObjs', 'var'), matlab.graphics.internal.getForDisplay('dataObjs', dataObjs, 'matlab.graphics.layout.TiledChartLayout'), else, matlab.graphics.internal.getForDisplay('dataObjs'), end">all properties</a>
+
+if system_dependent('IsDebugMode')==1, dbstep; end
+dataObjs
+
+dataObjs = 
+
+  2×1 <a href="matlab:helpview ([docroot '/matlab/creating_plots/creating_plots.map'],'heterogeneous_graphics_arrays')">graphics</a> array:
+
+  Legend    (Training Loss, Validation Loss)
+  Axes      (EXPERIMENT_MULTIAXES_AXES_GROUPED_LOSS)
+
+if system_dependent('IsDebugMode')==1, dbstep; end
+dataObjs
+
+dataObjs = 
+
+  4×1 <a href="matlab:helpview ([docroot '/matlab/creating_plots/creating_plots.map'],'heterogeneous_graphics_arrays')">graphics</a> array:
+
+  Line            (EXPERIMENT_MULTIAXES_MARKER_VALIDATIONLOSS)
+  AnimatedLine    (EXPERIMENT_MULTIAXES_LINE_VALIDATIONLOSS)
+  Line            (EXPERIMENT_MULTIAXES_MARKER_TRAININGLOSS)
+  AnimatedLine    (EXPERIMENT_MULTIAXES_LINE_TRAININGLOSS)
+
+dataObjs(1)
+
+ans = 
+
+  <a href="matlab:helpPopup('matlab.graphics.primitive.Line')" style="font-weight:bold">Line</a> (EXPERIMENT_MULTIAXES_MARKER_VALIDATIONLOSS) with properties:
+
+              Color: [0.8500 0.3250 0.0980]
+          LineStyle: '-'
+          LineWidth: 0.5000
+             Marker: '.'
+         MarkerSize: 20
+    MarkerFaceColor: 'none'
+              XData: 10000
+              YData: 0.1706
+              ZData: [1×0 double]
+
+  Show <a href="matlab:if exist('ans', 'var'), matlab.graphics.internal.getForDisplay('ans', ans, 'matlab.graphics.primitive.Line'), else, matlab.graphics.internal.getForDisplay('ans'), end">all properties</a>
+
+plot(dataObjs(1).XData,dataObjs(1).YData)
+plot(dataObjs(2).XData,dataObjs(2).YData)
+{Unrecognized method, property, or field 'XData' for class 'matlab.graphics.animation.AnimatedLine'.
+} 
+if system_dependent('IsDebugMode')==1, dbquit; end
+FinalLoss
+<a href="matlab: opentoline('/home/iisl/Documents/kwon193/MTS_ML/Numerical_example/Metamaterial_final/Results_DataSet8_Network1_SAV0_ForceMultiple_Noise0_AlgML/FinalLoss.m',29,1)">29  </a>plot(NumCell,Loss,'o-');
+plot(NumCell,LossTrain,'ro-',NumCell,LossValid,'bs-');
+legend('Training loss','Validation loss')
+set(gca,'xscale','linear','yscale','log');
+xlabel('Number of LSTM cells'); ylabel('Final loss for training');
+
+saveas(gcf,'FinalLoss.png')
+saveas(gcf,'FinalLoss.fig')
+title('1 LSTM layer + 1 FC layer')
+title('1 LSTM layer + 1 FC layer')
+plot(NumCell,LossTrain,'ro-',NumCell,LossValid,'bs-');
+legend('Training loss','Validation loss')
+set(gca,'xscale','linear','yscale','log');
+xlabel('Number of LSTM cells'); ylabel('Final loss for training');
+close alll
+{Error using close
+Specified window does not exist.
+} 
+close all
+
+figure; 
+title('1 LSTM layer + 1 FC layer')
+plot(NumCell,LossTrain,'ro-',NumCell,LossValid,'bs-');
+legend('Training loss','Validation loss')
+set(gca,'xscale','linear','yscale','log');
+xlabel('Number of LSTM cells'); ylabel('Final loss for training');
+figure; 
+plot(NumCell,LossTrain,'ro-',NumCell,LossValid,'bs-');
+title('1 LSTM layer + 1 FC layer')
+legend('Training loss','Validation loss')
+set(gca,'xscale','linear','yscale','log');
+xlabel('Number of LSTM cells'); ylabel('Final loss for training');
+saveas(gcf,'FinalLoss.png')
+saveas(gcf,'FinalLoss.fig')
+if system_dependent('IsDebugMode')==1, dbquit; end
+FinalLoss
+FinalLoss
+FinalLoss
+figure; 
+plot(NumCell,LossTrain,'ro-',NumCell,LossValid,'bs-');
+title('2 LSTM layers + 1 FC layer')
+legend('Training loss','Validation loss')
+set(gca,'xscale','log','yscale','log');
+xlabel('Number of LSTM cells'); ylabel('Final loss for training');
+saveas(gcf,'FinalLoss.png')
+saveas(gcf,'FinalLoss.fig')
+FinalLoss
+2^4
+
+ans =
+
+    16
+
+FinalLoss
+main_Solver_final
+[Warning: Name is nonexistent or not a directory: /home/iisl/Documents/kwon193/MTS_ML/Numerical_example/etc/../../../Mode_superposition] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('path', '/home/iisl/Documents/MATLAB/R2024b/toolbox/matlab/general/path.m', 109)" style="font-weight:bold">path</a> (<a href="matlab: opentoline('/home/iisl/Documents/MATLAB/R2024b/toolbox/matlab/general/path.m',109,0)">line 109</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('addpath>doPathAddition', '/home/iisl/Documents/MATLAB/R2024b/toolbox/matlab/general/addpath.m', 126)" style="font-weight:bold">addpath>doPathAddition</a> (<a href="matlab: opentoline('/home/iisl/Documents/MATLAB/R2024b/toolbox/matlab/general/addpath.m',126,0)">line 126</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('addpath', '/home/iisl/Documents/MATLAB/R2024b/toolbox/matlab/general/addpath.m', 90)" style="font-weight:bold">addpath</a> (<a href="matlab: opentoline('/home/iisl/Documents/MATLAB/R2024b/toolbox/matlab/general/addpath.m',90,0)">line 90</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('addingpath', '/home/iisl/Documents/kwon193/MTS_ML/Numerical_example/etc/addingpath.m', 4)" style="font-weight:bold">addingpath</a> (<a href="matlab: opentoline('/home/iisl/Documents/kwon193/MTS_ML/Numerical_example/etc/addingpath.m',4,0)">line 4</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('run', '/home/iisl/Documents/MATLAB/R2024b/toolbox/matlab/lang/run.m', 112)" style="font-weight:bold">run</a> (<a href="matlab: opentoline('/home/iisl/Documents/MATLAB/R2024b/toolbox/matlab/lang/run.m',112,0)">line 112</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('main_Solver_final', '/home/iisl/Documents/kwon193/MTS_ML/Numerical_example/main_Solver_final.m', 113)" style="font-weight:bold">main_Solver_final</a> (<a href="matlab: opentoline('/home/iisl/Documents/kwon193/MTS_ML/Numerical_example/main_Solver_final.m',113,0)">line 113</a>)] 
