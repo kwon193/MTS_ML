@@ -5,7 +5,7 @@ clc; clear all; close all;
 
 %% Input
 problem_opt = 'NineStory_largedof';
-MTS_opt = 'VCDC-TR';
+MTS_opt = 'VC-TR';
 solve_opt = 0; % 0-LU / 1-backslash / 2-preconditioned conjugate gradient
 
 Iternum = 10; 
@@ -73,4 +73,4 @@ else
     'time_dta','time_dtb','time_lambda','da_history','va_history','aa_history','db_history','vb_history','ab_history','lambda_history','ElapsedTime')
 end
 
-
+cd ..

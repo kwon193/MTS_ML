@@ -3,12 +3,12 @@
 load("Make_MK/FE2dB3-NineStory-MCK.mat");
 load("Make_MK/FE2dB3-Beam-INP.mat");
 
-    [MnIA, DnIA, KnIA, doffreenIA, dofspecnIA, dofInIA, nIdoffreeA] = interfaceKDdof(NelA, elemsA, nodesA, Inodes, Ma, Da, Ka, doffreeA, dofspecA);
-    [MnIB, DnIB, KnIB, doffreenIB, dofspecnIB, dofInIB, nIdoffreeB] = interfaceKDdof(NelB, elemsB, nodesB, Inodes, Mb, Db, Kb, doffreeB, dofspecB);
-    NNnet.Da = DnIA(doffreenIA,doffreenIA); NNnet.Ka = KnIA(doffreenIA,doffreenIA);
-    NNnet.Db = DnIB(doffreenIB,doffreenIB); NNnet.Kb = KnIB(doffreenIB,doffreenIB);    
-    NNnet.dofInIA = dofInIA; NNnet.dofInIB = dofInIB;
-    NNnet.doffreeA = nIdoffreeA; NNnet.doffreeB = nIdoffreeB;
+    % [MnIA, DnIA, KnIA, doffreenIA, dofspecnIA, dofInIA, nIdoffreeA] = interfaceKDdof(NelA, elemsA, nodesA, Inodes, Ma, Da, Ka, doffreeA, dofspecA);
+    % [MnIB, DnIB, KnIB, doffreenIB, dofspecnIB, dofInIB, nIdoffreeB] = interfaceKDdof(NelB, elemsB, nodesB, Inodes, Mb, Db, Kb, doffreeB, dofspecB);
+    % NNnet.Da = DnIA(doffreenIA,doffreenIA); NNnet.Ka = KnIA(doffreenIA,doffreenIA);
+    % NNnet.Db = DnIB(doffreenIB,doffreenIB); NNnet.Kb = KnIB(doffreenIB,doffreenIB);    
+    % NNnet.dofInIA = dofInIA; NNnet.dofInIB = dofInIB;
+    % NNnet.doffreeA = nIdoffreeA; NNnet.doffreeB = nIdoffreeB;
 
     GammaA = zeros(size(Ma,1),1); GammaA(1:3:end,1) = 1;
     GammaB = zeros(size(Mb,1),1); GammaB(1:3:end,1) = 1;
@@ -53,7 +53,7 @@ load("Make_MK/FE2dB3-Beam-INP.mat");
     end
     ParaB.isposdef = 1;
 % external force
-force_type = 'Kobe';
+force_type = 'chirp';
 switch force_type
     case 'sine'
         wf = 2*pi; p0 = 1;
@@ -61,8 +61,8 @@ switch force_type
         Amp = p0*ones(1,length(Set_load));
         wfreq = wf*ones(1,length(Set_load));
     case 'chirp'
-        f0 = 0; t1 = 1; f1 = 10; p0 = 1;
-        fext = @(t) p0*chirp(t,f0,t1,f1);
+        f0 = 0; t1 = 60; f1 = 1; p0 = 0.1;
+        fext = @(t) p0*sin(2*pi*(f0+(f1-f0)/t1*t).*t);
     case 'Smoothstep'
         t0 = 0.01; t1 = 1;
         p0 = 0; p1 = 1;
@@ -112,8 +112,8 @@ d = 0*ones(na+nb-nI,1); v = zeros(na+nb-nI,1);
 % v(S2WAdof) = va_history(end,:); v(S2WBdof) = vb_history(end,:);
 % Time duraction & time-step & time-step ratio
 T = 60;
+% dta = 1/6; mAB = 10;
 dta = 1/10; mAB = 6;
-% dta = 1/20; mAB = 1;
 
 Nset_Save_da = 1:na; Nset_Save_va = 1:na; Nset_Save_aa = 1:na;
 Nset_Save_db = 1:nb; Nset_Save_vb = 1:nb; Nset_Save_ab = 1:nb;
@@ -123,3 +123,11 @@ Nset_Save_d = 1:n; Nset_Save_v = 1:n; Nset_Save_a = 1:n;
 
 d0 = d; v0 = v;
 a0=Mfree\(f0 - Cfree*v0 - Kfree*d0);
+
+function ugddot = Earthquake(t,data_history)
+    if t > data_history(1,end)
+        ugddot = 0;
+    else
+        ugddot = interp1(data_history(1,:),data_history(2,:),t,'pchip');
+    end
+end

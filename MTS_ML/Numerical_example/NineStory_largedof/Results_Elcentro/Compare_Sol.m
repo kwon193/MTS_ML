@@ -204,7 +204,7 @@ plot(time_dtb_MTS(:,:,1),db_history_MTS(:,ind_b,1)*1e3,'-.o','LineWidth',1.2,'Co
 plot(time_dtb_MTS(:,:,2),db_history_MTS(:,ind_b,2)*1e3,'-.v','LineWidth',1.2,'Color','#FFCC66','MarkerIndices',900:900:3600,'MarkerSize',10)
 plot(time_dtb_ML_MTS(:,:,1),db_history_ML_MTS(:,ind_b,1)*1e3,'--rs','LineWidth',1.2,'MarkerIndices',450:900:3600,'MarkerSize',10)
 xlabel('Time (sec)'); ylabel('Horizontal displacement (mm)')
-ylim([-0.08 0.05]*2000);
+ylim([-120 90]);
 
 yyaxis right
 plot(time_UTS,100*abs(d_UTS(:,ind_G)-interp1(time_ref,d_ref(:,ind_G),time_UTS))/den(1),'g:^','LineWidth',1.2,'MarkerIndices',675:900:3600,'MarkerSize',10); hold on;
@@ -213,12 +213,12 @@ plot(time_dtb_MTS(:,:,2),100*abs(db_history_MTS(:,ind_b,2)-interp1(time_ref,d_re
 plot(time_dtb_ML_MTS(:,:,1),100*abs(db_history_ML_MTS(:,ind_b,1)-interp1(time_ref,d_ref(:,ind_G),time_dtb_ML_MTS(:,:,1)))/den(1),'--rs','LineWidth',1.2,'MarkerIndices',450:900:3600,'MarkerSize',10)
 ylabel('Relative error (\%)')
 set(gcf,'color','white');
-set(gca,'fontsize',14)
+set(gca,'fontsize',18)
 ylim([0 0.1]*1000);
 
-legend(legendcell,'color','none','NumColumns',2); legend('boxoff')
+legend(legendcell,'color','none','NumColumns',3,'fontsize',18,'IconColumnWidth',18); legend('boxoff')
 set(gcf,'color','white');
-set(gca,'fontsize',14)
+set(gca,'fontsize',18)
 
 ax = gca;
 ax.YAxis(1).Color = 'k';
@@ -242,13 +242,13 @@ ylim([-0.01 0.011]*100);
 % plot(time_lambda_ML_MTS(:,:,1),100*abs(lambda_history_ML_MTS(:,ind_I,1)-interp1(time_lambda_ref,lambda_history_ref(:,ind_I),time_lambda_ML_MTS(:,:,1)))/den_L,'--rs','LineWidth',1.2,'MarkerIndices',450:900:3600,'MarkerSize',10)
 % ylabel('Relative error (\%)')
 set(gcf,'color','white');
-set(gca,'fontsize',14)
+set(gca,'fontsize',18)
 % ylim([0 0.8]*100);
 xlim([0 time_lambda(end)])
 
-legend(legendcell_L,'color','none','NumColumns',3); legend('boxoff')
+legend(legendcell_L,'color','none','NumColumns',3,'fontsize',18,'IconColumnWidth',18); legend('boxoff')
 set(gcf,'color','white');
-set(gca,'fontsize',14)
+set(gca,'fontsize',18)
 
 % ax = gca;
 % ax.YAxis(1).Color = 'k';
@@ -275,7 +275,7 @@ plot(time_dtb_MTS(:,:,1),db_history_MTS(:,ind_b,1)*1e3,'-.o','LineWidth',1.2,'Co
 plot(time_dtb_MTS(:,:,2),db_history_MTS(:,ind_b,2)*1e3,'-.v','LineWidth',1.2,'Color','#FFCC66','MarkerIndices',900:900:3600,'MarkerSize',10)
 plot(time_dtb_ML_MTS(:,:,1),db_history_ML_MTS(:,ind_b,1)*1e3,'--rs','LineWidth',1.2,'MarkerIndices',450:900:3600,'MarkerSize',10)
 xlabel('Time (sec)'); ylabel('Vertical displacement (mm)')
-ylim([-0.1 0.05]);
+ylim([-0.1 0.07]);
 
 yyaxis right
 plot(time_UTS,100*abs(d_UTS(:,ind_G)-interp1(time_ref,d_ref(:,ind_G),time_UTS))/den(1),'g:^','LineWidth',1.2,'MarkerIndices',675:900:3600,'MarkerSize',10); hold on;
@@ -285,12 +285,12 @@ plot(time_dtb_ML_MTS(:,:,1),100*abs(db_history_ML_MTS(:,ind_b,1)-interp1(time_re
 plot(time_UTS,100*abs(d_UTS(:,ind_G)-interp1(time_ref,d_ref(:,ind_G),time_UTS))/den(1),'g:^','LineWidth',1.2,'MarkerIndices',675:900:3600,'MarkerSize',10); hold on;
 ylabel('Relative error (\%)')
 set(gcf,'color','white');
-set(gca,'fontsize',14)
-ylim([0 0.1]);
+set(gca,'fontsize',18)
+ylim([0 0.12]);
 
-legend(legendcell,'color','none','NumColumns',2); legend('boxoff')
+legend(legendcell,'color','none','NumColumns',3,'fontsize',18,'IconColumnWidth',18); legend('boxoff')
 set(gcf,'color','white');
-set(gca,'fontsize',14)
+set(gca,'fontsize',18)
 
 ax = gca;
 ax.YAxis(1).Color = 'k';
@@ -300,9 +300,9 @@ yyaxis left
 xmin = 3; xmax = 5;
 ymin = -0.05; ymax = 0.045;
 rectangle('position',[xmin ymin xmax-xmin ymax-ymin])
-plot([xmax,0.55*60+0.7], [ymin,0.2*0.06-0.1],'k-', 'HandleVisibility', 'off')
-plot([xmax,0.55*60+0.7], [ymax,-0.012],'k-', 'HandleVisibility', 'off')
-axes('Position',[.55 .2 .3 .4])
+plot([xmax,0.55*60+0.4], [ymin,0.2*0.06-0.1],'k-', 'HandleVisibility', 'off')
+plot([xmax,0.55*60+0.4], [ymax,-0.005],'k-', 'HandleVisibility', 'off')
+axes('Position',[.55 .17 .3 .4])
 box on
 plot(time_ref,d_ref(:,ind_G)*1e3,'k-','LineWidth',1.2); hold on;
 plot(time_UTS,d_UTS(:,ind_G)*1e3,'g:^','LineWidth',1.2,'MarkerIndices',round(675/8):round(900/8):3600,'MarkerSize',10); hold on;
@@ -323,20 +323,20 @@ saveas(gca,'figure/two_four_disp_y.fig');
 figure('Position',scrsz,'color','white');
 % yyaxis left
 plot(time_lambda_ref,lambda_history_ref(:,ind_I)*1e-3,'k-','LineWidth',1.2); hold on;
-plot(time_lambda_MTS(:,:,1),lambda_history_MTS(:,ind_I,1)*1e-6,'-.o','LineWidth',1.2,'Color','#0080FF','MarkerIndices',150:150:600,'MarkerSize',10)
-plot(time_lambda_MTS(:,:,2),lambda_history_MTS(:,ind_I,2)*1e-6,'-.v','LineWidth',1.2,'Color','#FFCC66','MarkerIndices',150:150:600,'MarkerSize',10)
+plot(time_lambda_MTS(:,:,1),lambda_history_MTS(:,ind_I,1)*1e-3,'-.o','LineWidth',1.2,'Color','#0080FF','MarkerIndices',150:150:600,'MarkerSize',10)
+plot(time_lambda_MTS(:,:,2),lambda_history_MTS(:,ind_I,2)*1e-3,'-.v','LineWidth',1.2,'Color','#FFCC66','MarkerIndices',150:150:600,'MarkerSize',10)
 plot(time_lambda_ML_MTS(:,:,1),lambda_history_ML_MTS(:,ind_I,1)*1e-3,'--rs','LineWidth',1.2,'MarkerIndices',450:900:3600,'MarkerSize',10)
 xlabel('Time (sec)'); ylabel('Vertical Lagrange multipliers (kN)')
 ylim([-60 60]);
 
 set(gcf,'color','white');
-set(gca,'fontsize',14)
+set(gca,'fontsize',18)
 % ylim([0 0.8]*100);
 xlim([0 time_lambda(end)])
 
-legend(legendcell_L,'color','none','NumColumns',2); legend('boxoff')
+legend(legendcell_L,'color','none','NumColumns',3,'fontsize',18,'IconColumnWidth',18); legend('boxoff')
 set(gcf,'color','white');
-set(gca,'fontsize',14)
+set(gca,'fontsize',18)
 
 % ax = gca;
 % ax.YAxis(1).Color = 'k';
@@ -345,8 +345,8 @@ set(gca,'fontsize',14)
 xmin = 3; xmax = 5;
 ymin = -59; ymax = 57;
 rectangle('position',[xmin ymin xmax-xmin ymax-ymin])
-plot([xmax,0.59*60+0.6], [ymin,-58],'k-', 'HandleVisibility', 'off')
-plot([xmax,0.59*60+0.6], [ymax,-8],'k-', 'HandleVisibility', 'off')
+plot([xmax,0.59*60+0.4], [ymin,-58+4],'k-', 'HandleVisibility', 'off')
+plot([xmax,0.59*60+0.4], [ymax,-8+1.6],'k-', 'HandleVisibility', 'off')
 axes('Position',[.59 .15 .3 .33])
 box on
 plot(time_lambda_ref,lambda_history_ref(:,ind_I)*1e-3,'k-','LineWidth',1.2); hold on;
@@ -381,13 +381,13 @@ xlabel('Time (sec)'); ylabel('Rotational Lagrange multipliers (MN-m)')
 ylim([-2.2 2]);
 
 set(gcf,'color','white');
-set(gca,'fontsize',14)
+set(gca,'fontsize',18)
 % ylim([0 0.8]*100);
 xlim([0 time_lambda(end)])
 
-legend(legendcell_L,'color','none','NumColumns',2); legend('boxoff')
+legend(legendcell_L,'color','none','NumColumns',3,'fontsize',18,'IconColumnWidth',18); legend('boxoff')
 set(gcf,'color','white');
-set(gca,'fontsize',14)
+set(gca,'fontsize',18)
 
 % ax = gca;
 % ax.YAxis(1).Color = 'k';

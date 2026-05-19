@@ -71,3 +71,5 @@ fprintf('**')
 
 save(strcat('Results_',force_type,'/Sol_',funcName,'.mat'), ...
     'time_dta_NN','time_dtb_NN','time_lambda_NN','da_history_NN','va_history_NN','aa_history_NN','db_history_NN','vb_history_NN','ab_history_NN','lambda_history_NN','ElapsedTime_NN')
+
+cd ..

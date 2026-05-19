@@ -1,23 +1,25 @@
 
 T =
 
-  3×4 <a href="matlab:helpPopup('table')" style="font-weight:bold">table</a>
+  4×4 <a href="matlab:helpPopup('table')" style="font-weight:bold">table</a>
 
-            <strong>Method</strong>             <strong>Rel. Max. Err. - d,v,a (\%)</strong>     <strong>Rel. Avg. Err. - d,v,a (\%)</strong>         <strong>Max. Drift - d,v,a (mm,s)</strong>     
-    <strong>_______________________</strong>    <strong>___________________________</strong>    <strong>_____________________________</strong>    <strong>__________________________________</strong>
+            Method             Rel. Max. Err. - d,v,a (\%)     Rel. Avg. Err. - d,v,a (\%)           Max. Drift - d,v,a (mm,s)       
+    _______________________    ___________________________    _____________________________    ______________________________________
 
-    {'UTS'                }    4.0368    14.558    29.426     0.12166    0.20744    0.24147         0             0             0
-    {'MTS'                }     46.62    79.078     145.6      1.1513     1.5785     1.5893    5.7316    1.5825e-09        4507.5
-    {'ML-MTS-L-stiff-flex'}    46.708    98.947    753.64     0.58789    0.82384     2.3348         0             0             0
+    {'UTS'                }    4.0368    14.558    29.426     0.12166    0.20744    0.24147             0             0             0
+    {'VC-MTS'             }     46.62    79.078     145.6      1.1513     1.5785     1.5893        5.7316    1.5825e-09        4507.5
+    {'VCDC-MTS'           }     48.77    80.076    149.06      1.1986       1.59     1.5168    5.4935e-10    9.3674e-09        5029.8
+    {'ML-MTS-L-stiff-flex'}    46.708    98.947    753.64     0.58789    0.82384     2.3348             0             0             0
 
 
 T =
 
-  2×3 <a href="matlab:helpPopup('table')" style="font-weight:bold">table</a>
+  3×3 <a href="matlab:helpPopup('table')" style="font-weight:bold">table</a>
 
-            <strong>Method</strong>             <strong>Rel. Max. Err. - L (\%)</strong>    <strong>Rel. Avg. Err. - L (\%)</strong>
-    <strong>_______________________</strong>    <strong>_______________________</strong>    <strong>_______________________</strong>
+            Method             Rel. Max. Err. - L (\%)    Rel. Avg. Err. - L (\%)
+    _______________________    _______________________    _______________________
 
-    {'MTS'                }            67.677                     3.0448         
+    {'VC-MTS'             }            67.677                     3.0448         
+    {'VCDC-MTS'           }            74.427                     3.1773         
     {'ML-MTS-L-stiff-flex'}             26.52                     1.0904         
 

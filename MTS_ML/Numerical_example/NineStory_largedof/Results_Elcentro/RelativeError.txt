@@ -1,46 +1,25 @@
 
 T =
 
-  3×4 <a href="matlab:helpPopup('table')" style="font-weight:bold">table</a>
+  4×4 <a href="matlab:helpPopup('table')" style="font-weight:bold">table</a>
 
-            <strong>Method</strong>             <strong>Rel. Max. Err. - d,v,a (\%)</strong>     <strong>Rel. Avg. Err. - d,v,a (\%)</strong>         <strong>Max. Drift - d,v,a (mm,s)</strong>     
-    <strong>_______________________</strong>    <strong>___________________________</strong>    <strong>_____________________________</strong>    <strong>__________________________________</strong>
+            Method             Rel. Max. Err. - d,v,a (\%)     Rel. Avg. Err. - d,v,a (\%)           Max. Drift - d,v,a (mm,s)       
+    _______________________    ___________________________    _____________________________    ______________________________________
 
-    {'UTS'                }    2.2009    4.9075    19.536      0.1163    0.20756     0.4996         0             0             0
-    {'MTS'                }    67.998    72.791    196.53      1.5548     1.8348     3.6512    2.4947    8.9716e-10        6475.4
-    {'ML-MTS-L-stiff-flex'}    21.409    47.796    2530.9     0.47397    0.75769     6.7018         0             0             0
-
-
-T =
-
-  2×3 <a href="matlab:helpPopup('table')" style="font-weight:bold">table</a>
-
-            <strong>Method</strong>             <strong>Rel. Max. Err. - L (\%)</strong>    <strong>Rel. Avg. Err. - L (\%)</strong>
-    <strong>_______________________</strong>    <strong>_______________________</strong>    <strong>_______________________</strong>
-
-    {'MTS'                }            72.804                      3.6762        
-    {'ML-MTS-L-stiff-flex'}            7.3411                     0.56329        
+    {'UTS'                }    2.2009    4.9075    19.536      0.1163    0.20756     0.4996             0             0             0
+    {'VC-MTS'             }    67.998    72.791    196.53      1.5548     1.8348     3.6512        2.4947    8.9716e-10        6475.4
+    {'VCDC-MTS'           }    67.012    72.952    192.61      1.5043     1.8153     3.4658    3.3207e-10    7.1679e-09        6255.9
+    {'ML-MTS-L-stiff-flex'}    21.409    47.796    2530.9     0.47397    0.75769     6.7018             0             0             0
 
 
 T =
 
-  3×4 <a href="matlab:helpPopup('table')" style="font-weight:bold">table</a>
+  3×3 <a href="matlab:helpPopup('table')" style="font-weight:bold">table</a>
 
-            <strong>Method</strong>             <strong>Rel. Max. Err. - d,v,a (\%)</strong>     <strong>Rel. Avg. Err. - d,v,a (\%)</strong>         <strong>Max. Drift - d,v,a (mm,s)</strong>     
-    <strong>_______________________</strong>    <strong>___________________________</strong>    <strong>_____________________________</strong>    <strong>__________________________________</strong>
+            Method             Rel. Max. Err. - L (\%)    Rel. Avg. Err. - L (\%)
+    _______________________    _______________________    _______________________
 
-    {'UTS'                }    2.2009    4.9075    19.536      0.1163    0.20756     0.4996         0             0             0
-    {'MTS'                }    67.998    72.791    196.53      1.5548     1.8348     3.6512    2.4947    8.9716e-10        6475.4
-    {'ML-MTS-L-stiff-flex'}    21.409    47.796    2530.9     0.47397    0.75769     6.7018         0             0             0
-
-
-T =
-
-  2×3 <a href="matlab:helpPopup('table')" style="font-weight:bold">table</a>
-
-            <strong>Method</strong>             <strong>Rel. Max. Err. - L (\%)</strong>    <strong>Rel. Avg. Err. - L (\%)</strong>
-    <strong>_______________________</strong>    <strong>_______________________</strong>    <strong>_______________________</strong>
-
-    {'MTS'                }            72.804                      3.6762        
+    {'VC-MTS'             }            72.804                      3.6762        
+    {'VCDC-MTS'           }            73.056                       3.558        
     {'ML-MTS-L-stiff-flex'}            7.3411                     0.56329        
 

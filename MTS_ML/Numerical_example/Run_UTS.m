@@ -4,13 +4,13 @@ clc; clear all; close all;
 
 
 %% Input
-problem_opt = 'ThreeDOF_3sub';
+problem_opt = 'NineStory_largedof';
 TI_opt = 'TR';
 solve_opt = 0; % 0-LU / 1-backslash / 2-preconditioned conjugate gradient
 
 Iternum = 10; 
 
-ref_opt = 1; % 1: Yes / 0: No
+ref_opt = 0; % 1: Yes / 0: No
 
 %% Move directory, font option, add pathes
 cd(problem_opt);
@@ -20,7 +20,7 @@ run('../etc/addingpath.m')
 %% Simulation
 % System for test
 Sys
-dt = dta/mAC; dt_save = dt;
+dt = dta/mAB; dt_save = dt;
 
 if ref_opt == 1
     Iternum = 1;
@@ -60,3 +60,5 @@ else
     save(strcat('Results_',force_type,'/Sol_',TI_opt,'.mat'), ...
         'time_UTS','d_UTS','v_UTS','a_UTS','ElapsedTime')
 end
+
+cd ..
